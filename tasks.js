@@ -137,37 +137,39 @@ window.TRAPS_DATA = [
 ];
 window.LISTENING_DATA = [
   {
-    title: "Вариант 1: Свободное время и хобби (ФИПИ №1–4)",
-    typeLabel: "Сопоставление (1 утверждение лишнее)",
+    title: "Вариант 1: Отношение к чтению и книгам (ФИПИ №1–4)",
+    typeLabel: "Сложный уровень ФИПИ · Сопоставление (1 лишнее)",
     mode: "match",
-    audioText: "Sprecher A: Ich verbringe meine Freizeit am liebsten draußen. Nach der Schule fahre ich oft mit dem Fahrrad im Park. Sprecher B: Bücher sind meine größte Leidenschaft. Am Wochenende lese ich stundenlang spannende Romane. Sprecher C: Ohne Musik kann ich mir keinen Tag vorstellen. Ich spiele Gitarre in unserer Schulband. Sprecher D: Ich koche sehr gern für meine Familie und probiere oft neue Rezepte aus.",
+    audioText: "Sprecher A: Früher habe ich viele Bücher aus Papier gekauft, aber jetzt habe ich in meinem Zimmer einfach keinen Platz mehr dafür. Deshalb benutze ich auf dem Weg zur Schule nur noch meinen E-Book-Reader. Das ist sehr praktisch, weil man hundert Romane in einer kleinen Tasche mitnehmen kann. Sprecher B: Meine Freunde laden sich ständig Bücher aus dem Internet herunter, aber mir gefällt das gar nicht. Ich liebe den Geruch von neuen Seiten und gehe jede Woche in unsere Stadtbibliothek, um dort spannende Abenteuerromane auszuleihen. Sprecher C: Ehrlich gesagt lese ich in meiner Freizeit fast nie Romane oder Erzählungen. Wenn ich mich nach dem Unterricht erholen möchte, höre ich lieber Hörbücher beim Spazierengehen im Park, weil sich meine Augen dabei ausruhen können. Sprecher D: Ich lese sehr gern, aber nur Sachbücher über Geschichte und Naturwissenschaften. Märchen oder Krimis finde ich langweilig, denn ich möchte beim Lesen immer neue Fakten über unsere Welt erfahren.",
     options: [
-      "Этот человек любит читать книги в свободное время.",
-      "Этот человек увлекается приготовлением еды.",
-      "Этот человек предпочитает активный отдых на свежем воздухе.",
-      "Этот человек занимается рисованием в художественной школе.",
-      "Этот человек играет на музыкальном инструменте."
+      "Этот человек предпочитает слушать книги, чтобы не уставали глаза.",
+      "Этот человек читает только научно-популярную литературу.",
+      "Этот человек любит брать бумажные книги в библиотеке.",
+      "Этот человек сам пишет рассказы для школьной газеты.",
+      "Этот человек перешёл на электронную книгу из-за нехватки места дома."
     ],
     speakers: [
-      { label: "A", correctOpt: 2 },
-      { label: "B", correctOpt: 0 },
-      { label: "C", correctOpt: 4 },
+      { label: "A", correctOpt: 4 },
+      { label: "B", correctOpt: 2 },
+      { label: "C", correctOpt: 0 },
       { label: "D", correctOpt: 1 }
     ]
   },
   {
-    title: "Вариант 2: Интервью со школьником (ФИПИ №6–11)",
-    typeLabel: "Вписать 1 слово без артикля",
+    title: "Вариант 2: Интервью с участницей школьного обмена (ФИПИ №6–11)",
+    typeLabel: "Сложный уровень ФИПИ · Вписать 1 слово без артикля",
     mode: "fill",
-    audioText: "Hallo! Ich heiße Lukas und wohne in München. Meine Schule ist sehr groß und modern. Mein Lieblingsfach ist Biologie, weil ich Tiere und die Natur sehr mag. Nach dem Unterricht spiele ich zweimal pro Woche Tennis. In der Zukunft möchte ich Arzt werden, um Menschen zu helfen.",
+    audioText: "Interviewer: Hallo Sophie! Du warst ein halbes Jahr als Austauschschülerin in Deutschland. In welcher Stadt hast du gelebt? Sophie: Viele denken, ich war in Berlin, aber meine Gastfamilie wohnt in Dresden. Interviewer: Und wie bist du jeden Morgen zur Schule gekommen? Sophie: Das Gymnasium lag ziemlich weit weg, deshalb musste ich immer den Zug nehmen, denn mit dem Fahrrad hätte es über eine Stunde gedauert. Interviewer: Welches Fach hat dir dort besonders gut gefallen? Sophie: Zu Hause mag ich Chemie, aber in Deutschland war Geschichte mein absolutes Lieblingsfach, weil wir oft Museen besucht haben. Interviewer: Was hast du am Wochenende mit deinen deutschen Freunden unternommen? Sophie: Im Winter sind wir oft zusammen ins Schwimmbad gegangen, obwohl ich eigentlich lieber Tennis spiele. Interviewer: Weißt du schon, welchen Beruf du später wählen möchtest? Sophie: Ja, nach dem Abitur möchte ich Journalistin werden, weil ich gern reise und Artikel schreibe.",
     fields: [
-      { prompt: "6. Wohnort (Город проживания):", answer: "München" },
-      { prompt: "7. Lieblingsfach (Любимый предмет):", answer: "Biologie" },
-      { prompt: "8. Sportart (Вид спорта):", answer: "Tennis" },
-      { prompt: "9. Berufswunsch (Будущая профессия):", answer: "Arzt" }
+      { prompt: "6. Wohnort der Gastfamilie (Город проживания):", answer: "Dresden" },
+      { prompt: "7. Verkehrsmittel zur Schule (Транспорт до школы):", answer: "Zug" },
+      { prompt: "8. Lieblingsfach in Deutschland (Любимый предмет в Германии):", answer: "Geschichte" },
+      { prompt: "9. Aktivität am Wochenende (Занятие на выходных):", answer: "Schwimmbad" },
+      { prompt: "10. Berufswunsch (Желаемая профессия — жен. род):", answer: "Journalistin" }
     ]
   }
 ];
+
 window.READING_DATA = [
   {
     title: "Текст 1: Ночные поезда в Европе (ФИПИ №13–19)",
@@ -198,16 +200,35 @@ window.ARTICLES_DATA = [
     }
   }
 ];
-
 window.WRITING_DATA = [
   {
     title: "Письмо 1: Свободное время и спорт (ФИПИ №35)",
     sender: "Leon",
-    prompt: "... Gestern war ich mit meiner Klasse im Sportzentrum. Wir haben Volleyball gespielt. Wie verbringst du deine Freizeit am liebsten? Welche Sportarten sind bei Jugendlichen in Russland populär? Machst du selbst Sport und warum? ..."
+    intro: "Gestern war ich mit meiner Klasse im Sportzentrum. Wir haben Volleyball gespielt und viel Spaß gehabt.",
+    questions: [
+      "Wie verbringst du deine Freizeit am liebsten?",
+      "Welche Sportarten sind bei Jugendlichen in Russland populär?",
+      "Machst du selbst Sport und warum?"
+    ]
   },
   {
     title: "Письмо 2: Школьная жизнь и экзамены (ФИПИ №35)",
     sender: "Anna",
-    prompt: "... Bald beginnen bei uns die Prüfungen und ich muss viel lernen. Welche Schulfächer findest du besonders wichtig? Wie bereitest du dich auf deine Prüfungen vor? Was möchtest du nach der 9. Klasse machen? ..."
+    intro: "Bald beginnen bei uns die Prüfungen und ich muss jetzt jeden Tag viel lernen.",
+    questions: [
+      "Welche Schulfächer findest du besonders wichtig?",
+      "Wie bereitest du dich auf deine Prüfungen vor?",
+      "Was möchtest du nach der 9. Klasse machen?"
+    ]
+  },
+  {
+    title: "Письмо 3: Экология и защита природы (ФИПИ №35)",
+    sender: "Lukas",
+    intro: "In unserer Schule hatten wir gestern ein Projekt zum Thema Umweltschutz. Wir haben im Park Müll gesammelt.",
+    questions: [
+      "Welche ökologischen Probleme gibt es in deiner Region?",
+      "Was machst du persönlich für den Umweltschutz?",
+      "Warum ist es wichtig, die Natur zu schützen?"
+    ]
   }
 ];
