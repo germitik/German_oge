@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр ОГЭ | Немецкий язык</title>
+<style>
+  :root {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --card-border: #2c2c2c;
+    --card-hover: #262626;
+    --accent: #f97316;
+    --accent-dim: rgba(249, 115, 22, 0.14);
+    --accent-border: rgba(249, 115, 22, 0.35);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    padding-bottom: 60px;
+  }
+  .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+  .header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .flag-icon {
+    width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+    flex-shrink: 0; border: 1px solid #333; display: flex; flex-direction: column;
+  }
+  .flag-icon div { flex: 1; }
+  .header-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .header-title span.divider { color: #4b5563; font-weight: 400; }
+  .header-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .top-badges { display: flex; gap: 10px; margin-bottom: 18px; }
+  .badge-pill {
+    background: var(--card); border: 1px solid var(--card-border);
+    padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tabs {
+    display: flex; gap: 20px; border-bottom: 1px solid var(--card-border);
+    margin-bottom: 18px; overflow-x: auto; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none; border: none; color: var(--muted); font-size: 15px;
+    font-weight: 600; padding: 10px 2px; cursor: pointer; position: relative; white-space: nowrap;
+  }
+  .tab-btn.active { color: var(--text); }
+  .tab-btn.active::after {
+    content: ""; position: absolute; bottom: -1px; left: 0; right: 0;
+    height: 2px; background: var(--accent); border-radius: 2px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .mentor-card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 18px;
+    padding: 14px; display: flex; gap: 14px; align-items: flex-end; margin-bottom: 16px;
+  }
+  .mentor-avatar {
+    width: 72px; height: 86px; border-radius: 14px;
+    background: linear-gradient(135deg, #2a2421, #1a1a1a); border: 1px solid #333;
+    display: flex; align-items: center; justify-content: center; font-size: 38px; flex-shrink: 0;
+  }
+  .mentor-bubble {
+    background: var(--accent-dim); border: 1px solid var(--accent-border);
+    border-radius: 14px; padding: 12px 14px; flex: 1;
+  }
+  .mentor-name { color: var(--accent); font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .mentor-text { font-size: 14px; color: var(--text); }
+  .mentor-divider { border: none; border-top: 1px dashed rgba(249, 115, 22, 0.3); margin: 10px 0; }
+  .tip-label {
+    color: var(--accent); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px;
+  }
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+  .card-label { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+  .readiness-title { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+  .segments { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+  .segment { height: 8px; background: #2e2e2e; border-radius: 4px; overflow: hidden; }
+  .segment-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+  .small-muted { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .highlight-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); font-weight: 600; cursor: pointer; }
+  .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .mini-box { background: #161616; border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .mini-val { font-size: 20px; font-weight: 800; }
+  .mini-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .sec-title { font-size: 18px; font-weight: 800; margin: 20px 0 4px; }
+  .sec-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .topic-item, .lex-item {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 10px; cursor: pointer; transition: background 0.15s;
+  }
+  .topic-item { display: flex; justify-content: space-between; align-items: center; }
+  .topic-item:hover, .lex-item:hover { background: var(--card-hover); }
+  .topic-name { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+  .topic-meta { font-size: 13px; color: var(--muted); }
+  .stars { color: #3f3f46; font-size: 16px; letter-spacing: 2px; }
+  .stars .filled { color: var(--yellow); }
+  .progress-track { height: 6px; background: #2e2e2e; border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.3s; }
+  .lex-banner {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+    padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .btn-orange {
+    background: var(--accent); color: #111; border: none; border-radius: 12px;
+    padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .btn-dark {
+    background: #262626; color: var(--text); border: 1px solid #383838;
+    border-radius: 12px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .stat-tile { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; text-align: center; }
+  .stat-tile-val { font-size: 24px; font-weight: 800; }
+  .stat-tile-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .prog-topic-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .prog-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .status-pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #27272a; color: var(--muted); }
+  .status-pill.weak { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+  .status-pill.good { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .bar-row .progress-track { flex: 1; margin-top: 0; }
+  .dots-row { display: flex; gap: 6px; margin-bottom: 12px; min-height: 10px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot.ok { background: var(--green); }
+  .dot.err { background: var(--red); }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; padding: 16px; overflow-y: auto; }
+  .modal.open { display: flex; align-items: center; justify-content: center; }
+  .modal-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 20px; max-width: 520px; width: 100%; padding: 20px; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .close-btn { background: #2a2a2a; border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+  .task-sentence { font-size: 17px; background: #141414; border: 1px solid #2c2c2c; padding: 16px; border-radius: 14px; margin-bottom: 14px; line-height: 1.6; }
+  .task-word { display: inline-block; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-border); padding: 1px 8px; border-radius: 6px; font-weight: 700; margin-left: 4px; }
+  .input-answer { width: 100%; background: #141414; border: 2px solid #333; border-radius: 12px; padding: 12px 14px; color: var(--text); font-size: 16px; margin-bottom: 12px; outline: none; }
+  .input-answer:focus { border-color: var(--accent); }
+  .feedback-box { padding: 12px; border-radius: 12px; font-size: 14px; margin-bottom: 12px; display: none; }
+  .feedback-box.ok { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+  .feedback-box.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+  .flashcard-box { background: #141414; border: 1px solid #2e2e2e; border-radius: 16px; padding: 36px 20px; text-align: center; cursor: pointer; margin-bottom: 14px; }
+  .fc-de { font-size: 26px; font-weight: 800; color: var(--accent); }
+  .fc-ru { font-size: 19px; color: var(--text); margin-top: 12px; }
+  .fc-hint { font-size: 12px; color: var(--muted); margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="flag-icon">
+      <div style="background:#000000;"></div>
+      <div style="background:#dd0000;"></div>
+      <div style="background:#ffce00;"></div>
+    </div>
+    <div>
+      <div class="header-title">
+        <span>Тренажёр ОГЭ</span>
+        <span class="divider">|</span>
+        <span>ОГЭ на ausgezeichnet</span>
+      </div>
+      <div class="header-sub">Немецкий · Грамматика и лексика</div>
+    </div>
+  </div>
+
+  <div class="top-badges">
+    <div class="badge-pill">🎯 <span id="top-readiness">0%</span></div>
+    <div class="badge-pill">🔥 <span id="top-streak">1</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('trainer', this)">Тренажёр</button>
+    <button class="tab-btn" onclick="switchTab('lexicon', this)">Лексика</button>
+    <button class="tab-btn" onclick="switchTab('progress', this)">Мой прогресс</button>
+  </div>
+
+  <div id="tab-trainer" class="section active">
+    <div class="mentor-card">
+      <div class="mentor-avatar">👩🏻‍🏫</div>
+      <div class="mentor-bubble">
+        <div class="mentor-name">Лена</div>
+        <div class="mentor-text">Guten Abend! Рада снова тебя видеть.</div>
+        <hr class="mentor-divider">
+        <div class="tip-label">СОВЕТ ДНЯ</div>
+        <div class="mentor-text">Видишь <b>als</b> (чем) — ставь сравнительную степень (Komparativ) с суффиксом <b>-er</b>. Видишь <b>am ...-sten</b> — превосходную.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">ГОТОВНОСТЬ К ОГЭ</div>
+      <div class="readiness-title"><span id="readiness-pct">0%</span> · <span id="readiness-stage">В начале пути</span></div>
+      <div class="segments" id="readiness-segments">
+        <div class="segment"><div class="segment-fill"></div></div>
+        <div class="segment"><div class="segment-fill"></div></div>
+        <div class="segment"><div class="segment-fill"></div></div>
+        <div class="segment"><div class="segment-fill"></div></div>
+        <div class="segment"><div class="segment-fill"></div></div>
+      </div>
+      <div class="small-muted">до этапа «Разбираюсь в темах»: 20%</div>
+      <div class="small-muted">Больше всего даст тема <span class="highlight-link" onclick="openGrammarTopic('praeteritum')">Präteritum</span>: до +12% к готовности</div>
+
+      <div class="mini-stats">
+        <div class="mini-box"><div class="mini-val" id="stat-correct">0</div><div class="mini-lbl">верных</div></div>
+        <div class="mini-box"><div class="mini-val" id="stat-best-streak">0</div><div class="mini-lbl">лучшая серия</div></div>
+        <div class="mini-box"><div class="mini-val" id="stat-forecast">0/15</div><div class="mini-lbl">прогноз 20–28</div></div>
+      </div>
+    </div>
+
+    <div class="sec-title">№20–28: грамматика</div>
+    <div class="sec-sub">Звёзды — точность по последним ответам</div>
+    <div id="grammar-topics-list"></div>
+  </div>
+
+  <div id="tab-lexicon" class="section">
+    <div class="mentor-card">
+      <div class="mentor-avatar">👩🏻‍🏫</div>
+      <div class="mentor-bubble">
+        <div class="mentor-name">Лена</div>
+        <div class="mentor-text" id="lex-mentor-msg">Ты уже выучил(а) 0 из 54 слов. Выбери тему и повтори карточки.</div>
+      </div>
+    </div>
+    <div class="sec-title">Лексика по темам ОГЭ</div>
+    <div class="sec-sub">9 тем кодификатора ФИПИ</div>
+    <div id="lex-topics-list"></div>
+  </div>
+
+  <div id="tab-progress" class="section">
+    <div class="mentor-card">
+      <div class="mentor-avatar">👩🏻‍🏫</div>
+      <div class="mentor-bubble">
+        <div class="mentor-name">Лена</div>
+        <div class="mentor-text" id="prog-mentor-msg">Реши хотя бы пару заданий, и я подскажу, какую тему стоит подтянуть в первую очередь!</div>
+      </div>
+    </div>
+
+    <div class="lex-banner">
+      <div>
+        <div style="font-weight:700; font-size:15px;" id="prog-lex-title">Лексика: выучено 0 из 54 слов</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:3px;">Карточки по 9 темам ОГЭ</div>
+      </div>
+      <button class="btn-orange" onclick="switchTab('lexicon', document.querySelectorAll('.tab-btn'))">Учить слова</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="stat-tile"><div class="stat-tile-val" id="tile-accuracy">0%</div><div class="stat-tile-lbl">верных ответов</div></div>
+      <div class="stat-tile"><div class="stat-tile-val" id="tile-total">0</div><div class="stat-tile-lbl">всего ответов</div></div>
+      <div class="stat-tile"><div class="stat-tile-val" id="tile-mastered">0/8</div><div class="stat-tile-lbl">тем освоено</div></div>
+      <div class="stat-tile"><div class="stat-tile-val" id="tile-readiness">0%</div><div class="stat-tile-lbl">готовность к ОГЭ</div></div>
+    </div>
+
+    <div class="sec-title">Темы грамматики</div>
+    <div class="sec-sub">Кружочки — последние ответы по порядку: <span style="color:var(--green)">●</span> верно, <span style="color:var(--red)">●</span> ошибка</div>
+    <div id="progress-topics-list"></div>
+  </div>
+</div>
+
+<div class="modal" id="grammar-modal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <div style="font-weight:800; font-size:17px;" id="gm-title">Тема</div>
+        <div style="font-size:12px; color:var(--muted);" id="gm-counter">Задание 1 из 5</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('grammar-modal')">×</button>
+    </div>
+    <div class="task-sentence" id="gm-sentence"></div>
+    <input type="text" class="input-answer" id="gm-input" placeholder="Впиши правильную форму..." autocomplete="off">
+    <div class="feedback-box" id="gm-feedback"></div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-orange" id="gm-check-btn" style="flex:1;" onclick="checkGrammarAnswer()">Проверить</button>
+      <button class="btn-dark" id="gm-next-btn" style="flex:1; display:none;" onclick="nextGrammarTask()">Дальше →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="lex-modal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <div style="font-weight:800; font-size:17px;" id="lm-title">Тема лексики</div>
+        <div style="font-size:12px; color:var(--muted);" id="lm-counter">Слово 1 из 6</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('lex-modal')">×</button>
+    </div>
+    <div class="flashcard-box" onclick="flipFlashcard()">
+      <div class="fc-de" id="fc-de">die Familie</div>
+      <div class="fc-ru" id="fc-ru" style="display:none;">семья</div>
+      <div class="fc-hint">Нажми на карточку, чтобы увидеть перевод</div>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-dark" style="flex:1;" onclick="nextWord(false)">Ещё учу</button>
+      <button class="btn-orange" style="flex:1;" onclick="nextWord(true)">Знаю слово ✓</button>
+    </div>
+  </div>
+</div>
+
+  <script>
+const GRAMMAR_DATA = [
+  { id: "praeteritum", name: "Präteritum (прошедшее время)", tasks: [
+    { text: "Gestern ___ ich mit meinen Freunden ins Kino.", word: "GEHEN", answer: "ging", hint: "Сильный глагол gehen в Präteritum → ging." },
+    { text: "Als Kind ___ mein Bruder sehr gerne Fußball.", word: "SPIELEN", answer: "spielte", hint: "Слабый глагол spielen: основа spiel- + суффикс -te." },
+    { text: "Im Sommer ___ wir ans Schwarze Meer.", word: "FAHREN", answer: "fuhren", hint: "Сильный глагол fahren (wir) → fuhren." },
+    { text: "Er ___ keine Zeit für dieses Projekt.", word: "HABEN", answer: "hatte", hint: "Глагол haben в Präteritum (er) → hatte." }
+  ]},
+  { id: "praesens", name: "Präsens (настоящее время)", tasks: [
+    { text: "Meine Schwester ___ sehr gut Deutsch und Englisch.", word: "SPRECHEN", answer: "spricht", hint: "Корневая гласная e меняется на i в 3-м лице ед. ч. (sie spricht)." },
+    { text: "Wohin ___ du am Wochenende?", word: "FAHREN", answer: "fährst", hint: "Умлаут во 2-м лице ед. ч.: du fährst." },
+    { text: "Er ___ jeden Abend ein interessantes Buch.", word: "LESEN", answer: "liest", hint: "Корневая e → ie в 3-м лице ед. ч. (er liest)." }
+  ]},
+  { id: "perfekt", name: "Perfekt (разговорное прошедшее)", tasks: [
+    { text: "Wir haben gestern einen tollen Film ___.", word: "SEHEN", answer: "gesehen", hint: "Partizip II от сильного глагола sehen → gesehen." },
+    { text: "Mein Vater hat das Auto selbst ___.", word: "REPARIEREN", answer: "repariert", hint: "Глаголы на -ieren не получают приставку ge- → repariert." },
+    { text: "Hast du deine Hausaufgaben schon ___?", word: "MACHEN", answer: "gemacht", hint: "Слабый глагол machen → gemacht." }
+  ]},
+  { id: "passiv", name: "Passiv (страдательный залог)", tasks: [
+    { text: "Dieses Museum ___ im 19. Jahrhundert gebaut.", word: "WERDEN", answer: "wurde", hint: "Präteritum Passiv (ед. ч.): wurde + Partizip II." },
+    { text: "In unserer Schule ___ zwei Fremdsprachen gelernt.", word: "WERDEN", answer: "werden", hint: "Präsens Passiv (мн. ч. Fremdsprachen): werden + gelernt." }
+  ]},
+  { id: "adjektive", name: "Степени сравнения прилагательных", tasks: [
+    { text: "Der Baikal ist der ___ See der Welt.", word: "TIEF", answer: "tiefste", hint: "Превосходная степень после артикля der → tiefste." },
+    { text: "Im Sommer sind die Tage ___ als im Winter.", word: "LANG", answer: "länger", hint: "Сравнительная степень с умлаутом: lang → länger." },
+    { text: "Dieses Buch ist viel ___ als der Film.", word: "INTERESSANT", answer: "interessanter", hint: "Сравнительная степень (als) → interessanter." }
+  ]},
+  { id: "plural", name: "Множественное число существительных", tasks: [
+    { text: "In unserer Stadt gibt es viele moderne ___.", word: "SCHULE", answer: "Schulen", hint: "Множественное число от die Schule → die Schulen." },
+    { text: "Auf dem Tisch liegen drei rote ___.", word: "APFEL", answer: "Äpfel", hint: "Множественное число от der Apfel → die Äpfel." }
+  ]},
+  { id: "pronomen", name: "Местоимения (личные и притяжательные)", tasks: [
+    { text: "Ich sehe ___ jeden Tag in der Schule.", word: "ER", answer: "ihn", hint: "Akkusativ от er (кого? его) → ihn." },
+    { text: "Kannst du ___ bitte bei dieser Aufgabe helfen?", word: "ICH", answer: "mir", hint: "После глагола helfen нужен Dativ: ich → mir." }
+  ]},
+  { id: "numeralien", name: "Порядковые числительные", tasks: [
+    { text: "Heute ist der ___ Mai.", word: "NEUN", answer: "neunte", hint: "Порядковое числительное от 1 до 19 с артиклем der → neunte." },
+    { text: "Wir wohnen im ___ Stock.", word: "DREI", answer: "dritten", hint: "Исключение: drei → dritte (в Dativ: im dritten)." }
+  ]}
+];
+
+const LEXICON_DATA = [
+  { id: "family", title: "Взаимоотношения в семье и с друзьями", words: [
+    { de: "die Verwandten", ru: "родственники" }, { de: "sich streiten", ru: "ссориться" },
+    { de: "unterstützen", ru: "поддерживать" }, { de: "zuverlässig", ru: "надёжный" },
+    { de: "die Freundschaft", ru: "дружба" }, { de: "vertrauen", ru: "доверять" }
+  ]},
+  { id: "appearance", title: "Внешность и характер человека", words: [
+    { de: "ehrlich", ru: "честный" }, { de: "fleißig", ru: "трудолюбивый" },
+    { de: "bescheiden", ru: "скромный" }, { de: "schlank", ru: "стройный" },
+    { de: "höflich", ru: "вежливый" }, { de: "neugierig", ru: "любопытный" }
+  ]},
+  { id: "leisure", title: "Досуг и увлечения", words: [
+    { de: "die Freizeit", ru: "свободное время" }, { de: "basteln", ru: "мастерить" },
+    { de: "die Ausstellung", ru: "выставка" }, { de: "teilnehmen", ru: "участвовать" },
+    { de: "sammeln", ru: "собирать, коллекционировать" }, { de: "das Erlebnis", ru: "впечатление, событие" }
+  ]},
+  { id: "health", title: "Здоровый образ жизни", words: [
+    { de: "die Ernährung", ru: "питание" }, { de: "sich erholen", ru: "отдыхать, восстанавливаться" },
+    { de: "vermeiden", ru: "избегать" }, { de: "die Bewegung", ru: "движение" },
+    { de: "gesund", ru: "здоровый" }, { de: "die Gewohnheit", ru: "привычка" }
+  ]},
+  { id: "school", title: "Школьное образование и выбор профессии", words: [
+    { de: "das Fach", ru: "учебный предмет" }, { de: "die Prüfung", ru: "экзамен" },
+    { de: "der Beruf", ru: "профессия" }, { de: "die Kenntnisse", ru: "знания" },
+    { de: "sich vorbereiten", ru: "готовиться" }, { de: "die Zukunft", ru: "будущее" }
+  ]},
+  { id: "nature", title: "Природа и проблемы экологии", words: [
+    { de: "die Umwelt", ru: "окружающая среда" }, { de: "schützen", ru: "защищать" },
+    { de: "der Müll", ru: "мусор" }, { de: "verschmutzen", ru: "загрязнять" },
+    { de: "sparen", ru: "экономить, беречь" }, { de: "das Klima", ru: "климат" }
+  ]},
+  { id: "media", title: "Средства массовой информации", words: [
+    { de: "die Nachrichten", ru: "новости" }, { de: "die Zeitschrift", ru: "журнал" },
+    { de: "herunterladen", ru: "скачивать" }, { de: "die Werbung", ru: "реклама" },
+    { de: "veröffentlichen", ru: "публиковать" }, { de: "die Quelle", ru: "источник" }
+  ]},
+  { id: "countries", title: "Родная страна и страны изучаемого языка", words: [
+    { de: "die Hauptstadt", ru: "столица" }, { de: "die Sehenswürdigkeit", ru: "достопримечательность" },
+    { de: "der Brauch", ru: "обычай" }, { de: "die Bevölkerung", ru: "население" },
+    { de: "feiern", ru: "праздновать" }, { de: "die Grenze", ru: "граница" }
+  ]},
+  { id: "people", title: "Выдающиеся люди", words: [
+    { de: "der Schriftsteller", ru: "писатель" }, { de: "der Erfinder", ru: "изобретатель" },
+    { de: "berühmt", ru: "знаменитый" }, { de: "das Werk", ru: "произведение, труд" },
+    { de: "entdecken", ru: "открывать (делать открытие)" }, { de: "der Wissenschaftler", ru: "учёный" }
+  ]}
+];
+let state = JSON.parse(localStorage.getItem('de_oge_state')) || {
+  history: {},
+  learnedWords: [],
+  currentStreak: 0,
+  bestStreak: 0
+};
+
+function saveState() {
+  localStorage.setItem('de_oge_state', JSON.stringify(state));
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  if (btn) btn.classList.add('active');
+  renderAll();
+}
+
+function getTopicStats(topicId) {
+  const arr = state.history[topicId] || [];
+  const total = arr.length;
+  const correct = arr.filter(Boolean).length;
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  const last5 = arr.slice(-5);
+  const lastAcc = last5.length ? last5.filter(Boolean).length / last5.length : 0;
+  let stars = 0;
+  if (last5.length >= 2) {
+    if (lastAcc >= 0.85) stars = 3;
+    else if (lastAcc >= 0.6) stars = 2;
+    else if (lastAcc >= 0.3) stars = 1;
+  }
+  return { arr, total, correct, pct, stars };
+}
+
+function renderAll() {
+  let totalAnswers = 0, totalCorrect = 0, masteredTopics = 0;
+  GRAMMAR_DATA.forEach(t => {
+    const st = getTopicStats(t.id);
+    totalAnswers += st.total;
+    totalCorrect += st.correct;
+    if (st.total >= 3 && st.pct >= 80) masteredTopics++;
+  });
+
+  const totalWords = LEXICON_DATA.reduce((acc, cat) => acc + cat.words.length, 0);
+  const learnedCount = state.learnedWords.length;
+  const gScore = Math.min(70, Math.round((masteredTopics / GRAMMAR_DATA.length) * 70));
+  const lScore = Math.min(30, Math.round((learnedCount / totalWords) * 30));
+  const readiness = gScore + lScore;
+
+  document.getElementById('top-readiness').innerText = readiness + '%';
+  document.getElementById('readiness-pct').innerText = readiness + '%';
+  document.getElementById('stat-correct').innerText = totalCorrect;
+  document.getElementById('stat-best-streak').innerText = state.bestStreak;
+  document.getElementById('stat-forecast').innerText = `${Math.min(15, Math.round((readiness / 100) * 15))}/15`;
+
+  document.querySelectorAll('#readiness-segments .segment-fill').forEach((seg, idx) => {
+    seg.style.width = Math.max(0, Math.min(100, ((readiness - idx * 20) / 20) * 100)) + '%';
+  });
+
+  const gList = document.getElementById('grammar-topics-list');
+  gList.innerHTML = '';
+  GRAMMAR_DATA.forEach(t => {
+    const st = getTopicStats(t.id);
+    let starsHtml = '';
+    for (let i = 1; i <= 3; i++) {
+      starsHtml += `<span class="${i <= st.stars ? 'filled' : ''}">★</span>`;
+    }
+    gList.innerHTML += `
+      <div class="topic-item" onclick="openGrammarTopic('${t.id}')">
+        <div>
+          <div class="topic-name">${t.name}</div>
+          <div class="topic-meta">${t.tasks.length} заданий${st.total ? ` · решено ${st.total}` : ''}</div>
+        </div>
+        <div class="stars">${starsHtml}</div>
+      </div>`;
+  });
+
+  document.getElementById('lex-mentor-msg').innerText = `Ты уже выучил(а) ${learnedCount} из ${totalWords} слов. Выбери тему и повтори карточки.`;
+  const lList = document.getElementById('lex-topics-list');
+  lList.innerHTML = '';
+  LEXICON_DATA.forEach(cat => {
+    const catLearned = cat.words.filter(w => state.learnedWords.includes(w.de)).length;
+    const pct = Math.round((catLearned / cat.words.length) * 100);
+    lList.innerHTML += `
+      <div class="lex-item" onclick="openLexTopic('${cat.id}')">
+        <div class="topic-name">${cat.title}</div>
+        <div class="topic-meta">${cat.words.length} слов · выучено ${catLearned}</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  });
+
+  document.getElementById('prog-lex-title').innerText = `Лексика: выучено ${learnedCount} из ${totalWords} слов`;
+  document.getElementById('tile-accuracy').innerText = (totalAnswers ? Math.round((totalCorrect / totalAnswers) * 100) : 0) + '%';
+  document.getElementById('tile-total').innerText = totalAnswers;
+  document.getElementById('tile-mastered').innerText = `${masteredTopics}/${GRAMMAR_DATA.length}`;
+  document.getElementById('tile-readiness').innerText = readiness + '%';
+
+  let weakest = null;
+  GRAMMAR_DATA.forEach(t => {
+    const st = getTopicStats(t.id);
+    if (st.total > 0 && st.pct < 70 && (!weakest || st.pct < weakest.pct)) {
+      weakest = { name: t.name, pct: st.pct };
+    }
+  });
+  if (weakest) {
+    document.getElementById('prog-mentor-msg').innerHTML = `Больше всего ошибок в теме <b>${weakest.name}</b> (${weakest.pct}% верных). Давай потренируем её сегодня?`;
+  }
+
+  const pList = document.getElementById('progress-topics-list');
+  pList.innerHTML = '';
+  GRAMMAR_DATA.forEach(t => {
+    const st = getTopicStats(t.id);
+    let badgeText = 'Не начата', badgeClass = '', barColor = 'var(--accent)';
+    if (st.total > 0) {
+      if (st.pct < 50) { badgeText = 'Давай подтянем'; badgeClass = 'weak'; barColor = 'var(--red)'; }
+      else if (st.pct < 80) { badgeText = 'В процессе'; barColor = 'var(--yellow)'; }
+      else { badgeText = 'Освоена'; badgeClass = 'good'; barColor = 'var(--green)'; }
+    }
+    const dotsHtml = st.arr.slice(-10).map(ok => `<span class="dot ${ok ? 'ok' : 'err'}"></span>`).join('');
+    pList.innerHTML += `
+      <div class="prog-topic-card">
+        <div class="prog-header">
+          <div style="font-weight:700; font-size:15px;">${t.name}</div>
+          <span class="status-pill ${badgeClass}">${badgeText}</span>
+        </div>
+        ${st.total > 0 ? `
+          <div class="bar-row">
+            <div class="progress-track"><div class="progress-fill" style="width:${st.pct}%; background:${barColor};"></div></div>
+            <div style="font-size:13px; color:var(--muted);">${st.pct}% · ${st.total} ответов</div>
+          </div>
+          <div class="dots-row">${dotsHtml}</div>
+          <button class="btn-dark" onclick="openGrammarTopic('${t.id}')">Тренировать</button>
+        ` : `
+          <div class="small-muted" style="margin-bottom:12px;">${t.tasks.length} заданий ждут тебя</div>
+          <button class="btn-orange" onclick="openGrammarTopic('${t.id}')">Начать</button>
+        `}
+      </div>`;
+  });
+}
+
+let activeTopic = null, activeTaskIdx = 0;
+function openGrammarTopic(topicId) {
+  activeTopic = GRAMMAR_DATA.find(t => t.id === topicId);
+  activeTaskIdx = 0;
+  document.getElementById('gm-title').innerText = activeTopic.name;
+  loadGrammarTask();
+  document.getElementById('grammar-modal').classList.add('open');
+}
+function loadGrammarTask() {
+  const task = activeTopic.tasks[activeTaskIdx];
+  document.getElementById('gm-counter').innerText = `Задание ${activeTaskIdx + 1} из ${activeTopic.tasks.length}`;
+  document.getElementById('gm-sentence').innerHTML = `${task.text} <span class="task-word">${task.word}</span>`;
+  document.getElementById('gm-input').value = '';
+  document.getElementById('gm-input').disabled = false;
+  document.getElementById('gm-feedback').className = 'feedback-box';
+  document.getElementById('gm-check-btn').style.display = 'block';
+  document.getElementById('gm-next-btn').style.display = 'none';
+}
+function checkGrammarAnswer() {
+  const task = activeTopic.tasks[activeTaskIdx];
+  const userAns = document.getElementById('gm-input').value.trim().toLowerCase();
+  if (!userAns) return;
+  const isCorrect = userAns === task.answer.toLowerCase();
+  if (!state.history[activeTopic.id]) state.history[activeTopic.id] = [];
+  state.history[activeTopic.id].push(isCorrect);
+  if (isCorrect) {
+    state.currentStreak++;
+    if (state.currentStreak > state.bestStreak) state.bestStreak = state.currentStreak;
+  } else {
+    state.currentStreak = 0;
+  }
+  saveState();
+  const fb = document.getElementById('gm-feedback');
+  fb.className = isCorrect ? 'feedback-box ok' : 'feedback-box err';
+  fb.innerHTML = isCorrect ? `✅ <b>Верно!</b> ${task.hint}` : `❌ <b>Ошибка.</b> Правильный ответ: <b>${task.answer}</b>.<br>${task.hint}`;
+  document.getElementById('gm-input').disabled = true;
+  document.getElementById('gm-check-btn').style.display = 'none';
+  document.getElementById('gm-next-btn').style.display = 'block';
+  renderAll();
+}
+function nextGrammarTask() {
+  if (activeTaskIdx + 1 < activeTopic.tasks.length) {
+    activeTaskIdx++;
+    loadGrammarTask();
+  } else {
+    closeModal('grammar-modal');
+  }
+}
+
+let activeLexCat = null, activeWordIdx = 0;
+function openLexTopic(catId) {
+  activeLexCat = LEXICON_DATA.find(c => c.id === catId);
+  activeWordIdx = 0;
+  document.getElementById('lm-title').innerText = activeLexCat.title;
+  loadWordCard();
+  document.getElementById('lex-modal').classList.add('open');
+}
+function loadWordCard() {
+  const w = activeLexCat.words[activeWordIdx];
+  document.getElementById('lm-counter').innerText = `Слово ${activeWordIdx + 1} из ${activeLexCat.words.length}`;
+  document.getElementById('fc-de').innerText = w.de;
+  document.getElementById('fc-ru').innerText = w.ru;
+  document.getElementById('fc-ru').style.display = 'none';
+}
+function flipFlashcard() {
+  const ru = document.getElementById('fc-ru');
+  ru.style.display = ru.style.display === 'none' ? 'block' : 'none';
+}
+function nextWord(known) {
+  const w = activeLexCat.words[activeWordIdx];
+  if (known && !state.learnedWords.includes(w.de)) {
+    state.learnedWords.push(w.de);
+    saveState();
+    renderAll();
+  }
+  if (activeWordIdx + 1 < activeLexCat.words.length) {
+    activeWordIdx++;
+    loadWordCard();
+  } else {
+    closeModal('lex-modal');
+  }
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+renderAll();
+</script>
+</body>
+</html>
