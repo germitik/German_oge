@@ -144,6 +144,55 @@
   .dot { width: 8px; height: 8px; border-radius: 50%; }
   .dot.ok { background: var(--green); }
   .dot.err { background: var(--red); }
+    /* Новые стили для правил, письма и цельного бланка микса */
+  .rule-body { font-size: 14px; line-height: 1.7; color: var(--text); }
+  .rule-body p { margin-bottom: 12px; }
+  .rule-list { list-style: none; padding-left: 0; margin: 10px 0 14px; }
+  .rule-list li {
+    position: relative; padding-left: 16px; margin-bottom: 12px; line-height: 1.65;
+  }
+  .rule-list li::before {
+    content: "•"; color: var(--accent); font-weight: 800; position: absolute; left: 0; top: 0;
+  }
+  .rule-body code {
+    background: rgba(249, 115, 22, 0.16); color: #fdba74;
+    border: 1px solid rgba(249, 115, 22, 0.28);
+    padding: 2px 6px; border-radius: 6px; font-family: inherit; font-weight: 600;
+  }
+  .rule-table { margin: 14px 0; font-size: 13px; }
+  .rule-table th, .rule-table td { padding: 9px 10px; }
+
+  /* Цельный лист экзаменационного микса */
+  .sheet-row {
+    background: #141414; border: 1px solid #2c2c2c; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .sheet-input {
+    width: 100%; background: #1e1e1e; border: 1.5px solid #3a3a3a;
+    border-radius: 10px; padding: 9px 12px; color: var(--text); font-size: 15px; margin-top: 8px;
+  }
+  .sheet-input:focus { border-color: var(--accent); outline: none; }
+  .sheet-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--card-border);
+  }
+  .circle-nav-btn {
+    width: 44px; height: 44px; border-radius: 50%; background: #262626;
+    border: 1px solid #3f3f46; color: var(--text); font-size: 20px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .circle-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .circle-nav-btn:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Увеличенное письмо */
+  .writing-textarea {
+    width: 100%; min-height: 270px; background: #141414; border: 2px solid #333;
+    border-radius: 14px; padding: 14px; color: var(--text); font-size: 16px;
+    line-height: 1.6; margin-bottom: 12px; resize: vertical;
+  }
+  .writing-textarea:focus { border-color: var(--accent); outline: none; }
+  .writing-q-list { margin: 10px 0 4px 18px; }
+  .writing-q-list li { margin-bottom: 8px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -445,26 +494,126 @@ function renderAll() {
   }).join('');
   renderRules();
 }
-
 function renderRules() {
   const q = (document.getElementById('rules-search')?.value || '').toLowerCase();
   const filtered = (window.RULES_DATA || []).filter(r => r.title.toLowerCase().includes(q) || r.html.toLowerCase().includes(q));
   document.getElementById('rules-list').innerHTML = filtered.map(r => `
-    <details class="card" style="padding:14px; cursor:pointer;"><summary style="font-weight:700; font-size:15px; color:var(--accent);">${esc(r.title)}</summary><div style="margin-top:12px; font-size:13px; line-height:1.55; cursor:default;">${r.html}</div></details>`).join('');
+    <details class="card" style="padding:16px; cursor:pointer;">
+      <summary style="font-weight:700; font-size:15px; color:var(--accent); line-height:1.4;">${esc(r.title)}</summary>
+      <div class="rule-body" style="margin-top:14px; cursor:default;">${r.html}</div>
+    </details>`).join('');
 }
 function openTrainer(mode, topicId) {
   const map = { grammar: window.GRAMMAR_DATA, wordform: window.WORDFORM_DATA, traps: window.TRAPS_DATA };
   const topic = (map[mode] || []).find(t => t.id === topicId);
   if (topic && topic.tasks.length) runTaskSession(topic.name, topic.id, topic.tasks, mode === 'traps');
 }
+let examSheetsHistory = [];
+let currentSheetIdx = -1;
 
-function startExamMix() {
-  const g = (window.GRAMMAR_DATA || []).flatMap(t => t.tasks.map(x => ({ ...x, _tid: t.id })));
-  const w = (window.WORDFORM_DATA || []).flatMap(t => t.tasks.map(x => ({ ...x, _tid: t.id })));
-  const pool = [...g, ...w].sort(() => Math.random() - 0.5).slice(0, 15);
-  if (pool.length) runTaskSession('Экзаменационный микс (№20–34)', null, pool, false);
+function generateNewExamSheet() {
+  const gPool = (window.GRAMMAR_DATA || []).flatMap(t => t.tasks.map(x => ({ ...x, _tid: t.id })));
+  const wPool = (window.WORDFORM_DATA || []).flatMap(t => t.tasks.map(x => ({ ...x, _tid: t.id })));
+  const g8 = [...gPool].sort(() => Math.random() - 0.5).slice(0, 8);
+  const w8 = [...wPool].sort(() => Math.random() - 0.5).slice(0, 8);
+  return { grammar: g8, wordform: w8, userAnswers: {}, checked: false };
 }
 
+function startExamMix() {
+  if (examSheetsHistory.length === 0) {
+    examSheetsHistory.push(generateNewExamSheet());
+    currentSheetIdx = 0;
+  }
+  renderExamSheet();
+}
+
+function prevExamSheet() {
+  if (currentSheetIdx > 0) {
+    currentSheetIdx--;
+    renderExamSheet();
+  }
+}
+
+function nextExamSheet() {
+  if (currentSheetIdx + 1 < examSheetsHistory.length) {
+    currentSheetIdx++;
+  } else {
+    examSheetsHistory.push(generateNewExamSheet());
+    currentSheetIdx = examSheetsHistory.length - 1;
+  }
+  renderExamSheet();
+}
+
+function renderExamSheet() {
+  const sheet = examSheetsHistory[currentSheetIdx];
+  const allItems = [...sheet.grammar, ...sheet.wordform];
+  document.getElementById('modal-title').innerText = `Экзаменационный лист №${currentSheetIdx + 1}`;
+  document.getElementById('modal-sub').innerText = `8 грамматика (№20–28) + 8 словообразование (№29–34)`;
+  document.getElementById('work-modal').classList.add('open');
+
+  const renderGroup = (title, items, startNum) => `
+    <div style="font-weight:800; color:var(--accent); margin: 12px 0 8px; font-size:14px;">${title}</div>
+    ${items.map((t, i) => {
+      const num = startNum + i;
+      const val = esc(sheet.userAnswers[num] || '');
+      return `<div class="sheet-row">
+        <div style="font-size:14px; line-height:1.5;"><b>${num}.</b> ${esc(t.text)} <span class="task-word">${esc(t.word)}</span></div>
+        <input type="text" class="sheet-input" id="sh-inp-${num}" value="${val}" ${sheet.checked ? 'disabled' : ''} placeholder="Ответ..." oninput="examSheetsHistory[${currentSheetIdx}].userAnswers[${num}] = this.value">
+      </div>`;
+    }).join('')}`;
+
+  let html = renderGroup('Блок 1: Грамматика (№20–27)', sheet.grammar, 20);
+  html += renderGroup('Блок 2: Словообразование (№28–35)', sheet.wordform, 20 + sheet.grammar.length);
+
+  if (!sheet.checked) {
+    html += `<button class="btn-orange" style="width:100%; margin-top:8px;" onclick="submitExamSheet()">Сдать работу и проверить</button>`;
+  }
+
+  html += `<div id="sheet-results" style="margin-top:14px;"></div>`;
+  html += `
+    <div class="sheet-nav">
+      <button class="circle-nav-btn" onclick="prevExamSheet()" ${currentSheetIdx === 0 ? 'disabled' : ''} title="Прошлый лист">←</button>
+      <span style="font-size:13px; color:var(--muted);">Лист ${currentSheetIdx + 1} из ${examSheetsHistory.length}</span>
+      <button class="circle-nav-btn" onclick="nextExamSheet()" title="Следующий лист">→</button>
+    </div>`;
+
+  document.getElementById('modal-body').innerHTML = html;
+  if (sheet.checked) showExamSheetResults();
+}
+
+function submitExamSheet() {
+  const sheet = examSheetsHistory[currentSheetIdx];
+  sheet.checked = true;
+  const allItems = [...sheet.grammar, ...sheet.wordform];
+  allItems.forEach((t, idx) => {
+    const num = 20 + idx;
+    const ans = (sheet.userAnswers[num] || '').trim().toLowerCase();
+    const ok = ans === t.answer.toLowerCase();
+    saveTaskResult(t._tid, ok);
+  });
+  renderExamSheet();
+}
+
+function showExamSheetResults() {
+  const sheet = examSheetsHistory[currentSheetIdx];
+  const allItems = [...sheet.grammar, ...sheet.wordform];
+  let score = 0;
+  const rows = allItems.map((t, idx) => {
+    const num = 20 + idx;
+    const userVal = (sheet.userAnswers[num] || '').trim();
+    const ok = userVal.toLowerCase() === t.answer.toLowerCase();
+    if (ok) score++;
+    return `<div style="padding:8px 0; border-bottom:1px solid #2c2c2c; font-size:13px;">
+      <b>№${num}:</b> ${ok ? '✅' : '❌'} Твой ответ: <b>${esc(userVal || '—')}</b> | Правильно: <b style="color:var(--green);">${esc(t.answer)}</b><br>
+      <span style="color:var(--muted);">${esc(t.hint)}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('sheet-results').innerHTML = `
+    <div class="card" style="background:#161616; padding:14px;">
+      <div style="font-size:16px; font-weight:800; margin-bottom:8px;">Результат листа: ${score} из ${allItems.length}</div>
+      ${rows}
+    </div>`;
+}
 function runTaskSession(title, fixedTopicId, tasks, isChoice) {
   let idx = 0;
   document.getElementById('modal-title').innerText = title;
@@ -620,13 +769,22 @@ function openWriting(idx) {
   document.getElementById('modal-title').innerText = w.title;
   document.getElementById('modal-sub').innerText = 'ФИПИ №35 · 100–120 слов';
   document.getElementById('work-modal').classList.add('open');
+
+  const questionsHtml = Array.isArray(w.questions)
+    ? `<ul class="writing-q-list">${w.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul>`
+    : `<p style="margin-top:8px;">${esc(w.prompt)}</p>`;
+
   document.getElementById('modal-body').innerHTML = `
-    <div class="task-sentence" style="font-size:13px;"><b>Письмо от ${esc(w.sender)}:</b><br>${esc(w.prompt)}</div>
-    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
-      <span>Слов: <b id="wr-count">0</b> (норма: 100–120)</span>
+    <div class="task-sentence" style="font-size:14px; line-height:1.6;">
+      <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">Письмо от ${esc(w.sender)}:</div>
+      <p style="margin-bottom:8px;">${esc(w.intro || '')}</p>
+      ${questionsHtml}
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px;">
+      <span>Слов: <b id="wr-count">0</b> (норма ОГЭ: 100–120)</span>
       <span id="wr-zone" style="color:var(--muted);">минимум 90</span>
     </div>
-    <textarea class="input-answer" id="wr-area" rows="7" placeholder="Lieber ${esc(w.sender)},\n\nvielen Dank für deine E-Mail..." oninput="countWords()"></textarea>
+    <textarea class="writing-textarea" id="wr-area" placeholder="Lieber ${esc(w.sender)},\n\nvielen Dank für deine E-Mail..." oninput="countWords()"></textarea>
     <div class="feedback-box" id="wr-fb"></div>
     <button class="btn-orange" style="width:100%;" onclick="checkWriting('${esc(w.sender)}')">Проверить по критериям ФИПИ</button>`;
 }
@@ -646,14 +804,21 @@ function checkWriting(sender) {
   const cnt = txt ? txt.split(/\s+/).length : 0;
   const low = txt.toLowerCase();
   const okG = low.includes('liebe') || low.includes('hallo');
-  const okT = low.includes('danke') || low.includes('dank');
-  const okB = low.includes('grüße') || low.includes('gruesse') || low.includes('bis bald');
+  const okT = low.includes('danke') || low.includes('dank') || low.includes('gefreut');
+  const okB = low.includes('grüße') || low.includes('gruesse') || low.includes('bis bald') || low.includes('alles gute');
+  const qMarks = (txt.match(/\?/g) || []).length;
+
   registerActivity(null); renderAll();
   const fb = document.getElementById('wr-fb');
   fb.className = 'feedback-box ' + (cnt >= 90 && cnt <= 132 && okG && okB ? 'ok' : 'err');
-  fb.innerHTML = `• Слов: <b>${cnt}</b> ${cnt >= 90 && cnt <= 132 ? '✅' : '❌'}<br>• Обращение: ${okG ? '✅' : '❌'}<br>• Благодарность: ${okT ? '✅' : '⚠️'}<br>• Завершение и подпись: ${okB ? '✅' : '❌'}`;
+  fb.innerHTML = `
+    <b>Проверка по схеме ФИПИ №35:</b><br><br>
+    • Объём слов: <b>${cnt}</b> ${cnt >= 90 && cnt <= 132 ? '✅ (в норме 90–132)' : '❌ (нужно 90–132 слова)'}<br>
+    • Обращение (<i>Lieber/Liebe ${esc(sender)},</i>): ${okG ? '✅' : '❌'}<br>
+    • Благодарность и ссылка на прошлые контакты: ${okT ? '✅' : '⚠️ добавь <i>Vielen Dank für deine E-Mail</i>'}<br>
+    • Завершающая фраза и подпись без точки: ${okB ? '✅' : '❌'}<br>
+    • Отсутствие лишних вопросов другу: ${qMarks === 0 ? '✅' : '⚠️ в ОГЭ вопросы другу задавать не нужно'}`;
 }
-
 function openLexModal(catIdx) {
   const cat = (window.LEXICON_DATA || [])[catIdx]; if (!cat) return;
   let wIdx = 0;
