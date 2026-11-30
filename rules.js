@@ -2,42 +2,40 @@ window.RULES_DATA = [
   {
     title: "1. Времена глаголов: Präsens, Präteritum, Perfekt, Futur I",
     html: `
-      <p><b>Präsens (Настоящее время):</b> основа + окончания <i>-e, -st, -t, -en, -t, -en</i>.<br>
-      ⚠️ Сильные глаголы в <i>du, er/sie/es</i> меняют корневую гласную: <b>e → i/ie</b> (<i>sprechen → spricht, lesen → liest</i>), <b>a → ä</b> (<i>fahren → fährt</i>).</p>
-      <p style="margin-top:8px;"><b>Präteritum (Прошедшее повествовательное):</b><br>
-      • <b>Слабые глаголы:</b> основа + <b>-te</b> + личное окончание (<i>ich spielte, wir spielten</i>).<br>
-      • <b>Сильные глаголы:</b> меняют корень, в 1-м и 3-м лице ед. ч. (<i>ich, er/sie/es</i>) <b>нет окончания</b> (<i>ich ging, er kam, wir fuhren</i>).<br>
-      • <b>Исключения:</b> <i>haben → hatte, sein → war, werden → wurde</i>.</p>
-      <p style="margin-top:8px;"><b>Perfekt (Прошедшее разговорное):</b> <b>haben / sein</b> (в Präsens) + <b>Partizip II</b> в конце.<br>
-      • С <b>sein</b>: движение (<i>gehen, fahren, fliegen</i>), смена состояния (<i>aufstehen, einschlafen</i>) и <i>sein, werden, bleiben</i>.<br>
-      • <b>Без ge- в Partizip II:</b> глаголы на <b>-ieren</b> (<i>studiert</i>) и с неотделяемыми приставками <b>be-, ge-, er-, ver-, zer-, ent-, emp-, miss-</b> (<i>besucht, verstanden</i>).</p>
-      <p style="margin-top:8px;"><b>Futur I (Будущее):</b> <b>werden</b> (в Präsens) + <b>Infinitiv</b> в конце (<i>Ich werde morgen lernen</i>).</p>
+      <p>В заданиях 20–28 чаще всего проверяются формы глаголов в настоящем и прошедшем времени:</p>
+      <ul class="rule-list">
+        <li><b>Präsens (Настоящее время):</b> основа + окончания <code>-e, -st, -t, -en, -t, -en</code>. У сильных глаголов во 2-м и 3-м лице ед. ч. (<i>du, er/sie/es</i>) меняется корневая гласная: <code>e → i/ie</code> (<code>sprechen → spricht</code>, <code>lesen → liest</code>) и <code>a → ä</code> (<code>fahren → fährt</code>).</li>
+        <li><b>Präteritum (Прошедшее повествовательное):</b> используется в рассказах. Слабые глаголы: основа + <code>-te</code> (<code>machen → machte</code>). Сильные глаголы меняют корень и в 1-м/3-м лице ед. ч. не имеют окончания (<code>gehen → ging</code>, <code>kommen → kam</code>). Исключения: <code>haben → hatte</code>, <code>sein → war</code>, <code>werden → wurde</code>.</li>
+        <li><b>Perfekt (Прошедшее разговорное):</b> <code>haben / sein</code> + <b>Partizip II</b> (<code>ge- + основа + -t/-en</code>). С глаголами движения и смены состояния ставится <code>sein</code> (<code>ist gefahren</code>, <code>ist aufgestanden</code>).</li>
+        <li><b>Partizip II без приставки ge-:</b> глаголы на <code>-ieren</code> (<code>studiert</code>, <code>repariert</code>) и с неотделяемыми приставками <code>be-, ge-, er-, ver-, zer-, ent-, emp-, miss-</code> (<code>besucht</code>, <code>verstanden</code>).</li>
+        <li><b>Futur I (Будущее время):</b> <code>werden</code> (в Präsens) + <b>Infinitiv</b> в конце предложения (<code>Ich werde morgen lernen</code>).</li>
+      </ul>
     `
   },
   {
     title: "2. Страдательный залог (Passiv: Präsens и Präteritum)",
     html: `
-      <p>Действие направлено на предмет (Кем? — <b>von</b> для людей, <b>durch</b> для причин/средств).</p>
+      <p>Используется, когда действие направлено на предмет. Действующее лицо вводится предлогом <code>von</code>, причина или средство — <code>durch</code>.</p>
       <table class="rule-table">
         <tr><th>Время</th><th>Формула</th><th>Пример</th></tr>
-        <tr><td><b>Präsens Passiv</b></td><td>werden + Partizip II</td><td>Das Buch <b>wird</b> oft <b>gelesen</b>.</td></tr>
-        <tr><td><b>Präteritum Passiv</b></td><td>wurde + Partizip II</td><td>Die Schule <b>wurde</b> 1990 <b>gebaut</b>.</td></tr>
+        <tr><td><b>Präsens Passiv</b></td><td><code>werden</code> + Partizip II</td><td>Das Buch <code>wird</code> oft <code>gelesen</code>.</td></tr>
+        <tr><td><b>Präteritum Passiv</b></td><td><code>wurde</code> + Partizip II</td><td>Die Schule <code>wurde</code> 1990 <code>gebaut</code>.</td></tr>
       </table>
     `
   },
   {
-    title: "3. Модальные глаголы и глагол wissen (таблица)",
+    title: "3. Модальные глаголы и глагол wissen",
     html: `
-      <p>В <i>ich, er/sie/es</i> в Präsens <b>нет окончаний</b> и меняется корневая гласная:</p>
+      <p>В 1-м и 3-м лице ед. числа (<i>ich, er/sie/es</i>) в Präsens модальные глаголы <b>не имеют окончаний</b> и меняют корневую гласную:</p>
       <table class="rule-table">
         <tr><th>Инфинитив</th><th>ich / er, sie, es</th><th>wir / sie</th><th>Präteritum</th></tr>
-        <tr><td><b>können</b> (мочь)</td><td>kann</td><td>können</td><td>konnte</td></tr>
-        <tr><td><b>müssen</b> (должен)</td><td>muss</td><td>müssen</td><td>musste</td></tr>
-        <tr><td><b>dürfen</b> (можно)</td><td>darf</td><td>dürfen</td><td>durfte</td></tr>
-        <tr><td><b>sollen</b> (следует)</td><td>soll</td><td>sollen</td><td>sollte</td></tr>
-        <tr><td><b>wollen</b> (хотеть)</td><td>will</td><td>wollen</td><td>wollte</td></tr>
-        <tr><td><b>mögen / möchten</b></td><td>mag / möchte</td><td>mögen / möchten</td><td>mochte</td></tr>
-        <tr><td><b>wissen</b> (знать)</td><td>weiß</td><td>wissen</td><td>wusste</td></tr>
+        <tr><td><code>können</code> (мочь)</td><td><code>kann</code></td><td>können</td><td><code>konnte</code></td></tr>
+        <tr><td><code>müssen</code> (должен)</td><td><code>muss</code></td><td>müssen</td><td><code>musste</code></td></tr>
+        <tr><td><code>dürfen</code> (можно)</td><td><code>darf</code></td><td>dürfen</td><td><code>durfte</code></td></tr>
+        <tr><td><code>sollen</code> (следует)</td><td><code>soll</code></td><td>sollen</td><td><code>sollte</code></td></tr>
+        <tr><td><code>wollen</code> (хотеть)</td><td><code>will</code></td><td>wollen</td><td><code>wollte</code></td></tr>
+        <tr><td><code>mögen / möchten</code></td><td><code>mag / möchte</code></td><td>mögen / möchten</td><td><code>mochte</code></td></tr>
+        <tr><td><code>wissen</code> (знать)</td><td><code>weiß</code></td><td>wissen</td><td><code>wusste</code></td></tr>
       </table>
     `
   },
@@ -47,155 +45,152 @@ window.RULES_DATA = [
       <p><b>Определённый артикль (der, die, das, die):</b></p>
       <table class="rule-table">
         <tr><th>Падеж</th><th>Муж. (m)</th><th>Жен. (f)</th><th>Сред. (n)</th><th>Мн. ч. (Pl)</th></tr>
-        <tr><td><b>Nominativ</b> (кто? что?)</td><td>der</td><td>die</td><td>das</td><td>die</td></tr>
-        <tr><td><b>Genitiv</b> (кого? чего?)</td><td>des (+s/es)</td><td>der</td><td>des (+s/es)</td><td>der</td></tr>
-        <tr><td><b>Dativ</b> (кому? чему?)</td><td>dem</td><td>der</td><td>dem</td><td>den (+n)</td></tr>
-        <tr><td><b>Akkusativ</b> (кого? что?)</td><td>den</td><td>die</td><td>das</td><td>die</td></tr>
+        <tr><td><b>Nominativ</b></td><td><code>der</code></td><td><code>die</code></td><td><code>das</code></td><td><code>die</code></td></tr>
+        <tr><td><b>Genitiv</b></td><td><code>des</code> (+s/es)</td><td><code>der</code></td><td><code>des</code> (+s/es)</td><td><code>der</code></td></tr>
+        <tr><td><b>Dativ</b></td><td><code>dem</code></td><td><code>der</code></td><td><code>dem</code></td><td><code>den</code> (+n)</td></tr>
+        <tr><td><b>Akkusativ</b></td><td><code>den</code></td><td><code>die</code></td><td><code>das</code></td><td><code>die</code></td></tr>
       </table>
-      <p style="margin-top:8px;"><b>Неопределённый артикль (ein, eine, ein) и отрицание kein:</b></p>
+      <p style="margin-top:12px;"><b>Неопределённый артикль (ein, eine, ein) и отрицание kein:</b></p>
       <table class="rule-table">
-        <tr><th>Падеж</th><th>Муж. (m)</th><th>Жен. (f)</th><th>Сред. (n)</th><th>Мн. ч. (только kein)</th></tr>
-        <tr><td><b>Nominativ</b></td><td>ein / kein</td><td>eine / keine</td><td>ein / kein</td><td>keine</td></tr>
-        <tr><td><b>Genitiv</b></td><td>eines / keines</td><td>einer / keiner</td><td>eines / keines</td><td>keiner</td></tr>
-        <tr><td><b>Dativ</b></td><td>einem / keinem</td><td>einer / keiner</td><td>einem / keinem</td><td>keinen</td></tr>
-        <tr><td><b>Akkusativ</b></td><td>einen / keinen</td><td>eine / keine</td><td>ein / kein</td><td>keine</td></tr>
+        <tr><th>Падеж</th><th>Муж. (m)</th><th>Жен. (f)</th><th>Сред. (n)</th><th>Мн. ч. (kein)</th></tr>
+        <tr><td><b>Nominativ</b></td><td><code>ein / kein</code></td><td><code>eine / keine</code></td><td><code>ein / kein</code></td><td><code>keine</code></td></tr>
+        <tr><td><b>Genitiv</b></td><td><code>eines / keines</code></td><td><code>einer / keiner</code></td><td><code>eines / keines</code></td><td><code>keiner</code></td></tr>
+        <tr><td><b>Dativ</b></td><td><code>einem / keinem</code></td><td><code>einer / keiner</code></td><td><code>einem / keinem</code></td><td><code>keinen</code></td></tr>
+        <tr><td><b>Akkusativ</b></td><td><code>einen / keinen</code></td><td><code>eine / keine</code></td><td><code>ein / kein</code></td><td><code>keine</code></td></tr>
       </table>
     `
   },
   {
     title: "5. Степени сравнения прилагательных и ИСКЛЮЧЕНИЯ",
     html: `
-      <p><b>Правило:</b> Positiv → Komparativ (<b>-er</b> + <i>als</i>) → Superlativ (<b>am ...-sten</b> или <b>der/die/das ...-ste</b>).<br>
-      Односложные прилагательные с <b>a, o, u</b> получают умлаут: <i>alt → älter → am ältesten, jung → jünger → am jüngsten</i>.<br>
-      После <b>-d, -t, -s, -ß, -z</b> добавляется <b>-esten</b>: <i>interessant → am interessantesten</i>.</p>
+      <p>Образование степеней сравнения: <b>Positiv → Komparativ (<code>-er</code> + <code>als</code>) → Superlativ (<code>am ...-sten</code> или <code>der/die/das ...-ste</code>)</b>.</p>
+      <ul class="rule-list">
+        <li>Односложные прилагательные с гласными <code>a, o, u</code> получают умлаут: <code>alt → älter → am ältesten</code>, <code>jung → jünger → am jüngsten</code>.</li>
+        <li>После <code>-d, -t, -s, -ß, -z</code> в превосходной степени добавляется <code>-esten</code>: <code>interessant → am interessantesten</code>.</li>
+      </ul>
       <table class="rule-table">
-        <tr><th>Positiv</th><th>Komparativ</th><th>Superlativ</th></tr>
-        <tr><td><b>gut</b> (хороший)</td><td>besser</td><td>am besten / der beste</td></tr>
-        <tr><td><b>viel</b> (много)</td><td>mehr</td><td>am meisten / die meisten</td></tr>
-        <tr><td><b>gern</b> (охотно)</td><td>lieber</td><td>am liebsten</td></tr>
-        <tr><td><b>hoch</b> (высокий)</td><td>höher</td><td>am höchsten / der höchste</td></tr>
-        <tr><td><b>nah</b> (близкий)</td><td>näher</td><td>am nächsten / der nächste</td></tr>
+        <tr><th>Positiv (начальная)</th><th>Komparativ (сравнит.)</th><th>Superlativ (превосх.)</th></tr>
+        <tr><td><code>gut</code> (хороший)</td><td><code>besser</code></td><td><code>am besten / der beste</code></td></tr>
+        <tr><td><code>viel</code> (много)</td><td><code>mehr</code></td><td><code>am meisten / die meisten</code></td></tr>
+        <tr><td><code>gern</code> (охотно)</td><td><code>lieber</code></td><td><code>am liebsten</code></td></tr>
+        <tr><td><code>hoch</code> (высокий)</td><td><code>höher</code></td><td><code>am höchsten / der höchste</code></td></tr>
+        <tr><td><code>nah</code> (близкий)</td><td><code>näher</code></td><td><code>am nächsten / der nächste</code></td></tr>
       </table>
     `
   },
   {
-    title: "6. Склонение прилагательных по падежам (3 таблицы)",
+    title: "6. Склонение прилагательных по падежам (3 полные таблицы)",
     html: `
-      <p><b>1) Слабое склонение (после der, die, das, dieser, jeder, welcher):</b></p>
+      <p><b>1) Слабое склонение</b> (после определённого артикля <code>der, die, das, dieser, jeder, welcher</code>):</p>
       <table class="rule-table">
         <tr><th>Падеж</th><th>Муж. (der)</th><th>Жен. (die)</th><th>Сред. (das)</th><th>Мн. ч. (die)</th></tr>
-        <tr><td><b>N</b></td><td>-e</td><td>-e</td><td>-e</td><td>-en</td></tr>
-        <tr><td><b>G / D</b></td><td>-en</td><td>-en</td><td>-en</td><td>-en</td></tr>
-        <tr><td><b>A</b></td><td>-en</td><td>-e</td><td>-e</td><td>-en</td></tr>
+        <tr><td><b>Nominativ</b></td><td><code>-e</code></td><td><code>-e</code></td><td><code>-e</code></td><td><code>-en</code></td></tr>
+        <tr><td><b>Genitiv / Dativ</b></td><td><code>-en</code></td><td><code>-en</code></td><td><code>-en</code></td><td><code>-en</code></td></tr>
+        <tr><td><b>Akkusativ</b></td><td><code>-en</code></td><td><code>-e</code></td><td><code>-e</code></td><td><code>-en</code></td></tr>
       </table>
-      <p><b>2) Смешанное склонение (после ein, kein, mein, dein, sein, unser...):</b></p>
+      <p style="margin-top:12px;"><b>2) Смешанное склонение</b> (после <code>ein, kein, mein, dein, sein, unser, ihr</code>):</p>
       <table class="rule-table">
         <tr><th>Падеж</th><th>Муж. (ein)</th><th>Жен. (eine)</th><th>Сред. (ein)</th><th>Мн. ч. (meine)</th></tr>
-        <tr><td><b>N</b></td><td>-er</td><td>-e</td><td>-es</td><td>-en</td></tr>
-        <tr><td><b>G / D</b></td><td>-en</td><td>-en</td><td>-en</td><td>-en</td></tr>
-        <tr><td><b>A</b></td><td>-en</td><td>-e</td><td>-es</td><td>-en</td></tr>
+        <tr><td><b>Nominativ</b></td><td><code>-er</code></td><td><code>-e</code></td><td><code>-es</code></td><td><code>-en</code></td></tr>
+        <tr><td><b>Genitiv / Dativ</b></td><td><code>-en</code></td><td><code>-en</code></td><td><code>-en</code></td><td><code>-en</code></td></tr>
+        <tr><td><b>Akkusativ</b></td><td><code>-en</code></td><td><code>-e</code></td><td><code>-es</code></td><td><code>-en</code></td></tr>
       </table>
-      <p><b>3) Сильное склонение (без артикля — окончания как у der/die/das, кроме Genitiv m/n = -en):</b><br>
-      N: <i>-er, -e, -es, -e</i> | G: <i>-en, -er, -en, -er</i> | D: <i>-em, -er, -em, -en</i> | A: <i>-en, -e, -es, -e</i>.</p>
+      <p style="margin-top:12px;"><b>3) Сильное склонение</b> (без артикля — окончания как у <code>der/die/das</code>, кроме Genitiv m/n = <code>-en</code>):</p>
+      <ul class="rule-list">
+        <li><b>Nominativ:</b> <code>-er</code> (m), <code>-e</code> (f), <code>-es</code> (n), <code>-e</code> (Pl)</li>
+        <li><b>Genitiv:</b> <code>-en</code> (m), <code>-er</code> (f), <code>-en</code> (n), <code>-er</code> (Pl)</li>
+        <li><b>Dativ:</b> <code>-em</code> (m), <code>-er</code> (f), <code>-em</code> (n), <code>-en</code> (Pl)</li>
+        <li><b>Akkusativ:</b> <code>-en</code> (m), <code>-e</code> (f), <code>-es</code> (n), <code>-e</code> (Pl)</li>
+      </ul>
     `
   },
   {
-    title: "7. Местоимения (личные, притяжательные, указательные)",
+    title: "7. Местоимения, предлоги и порядковые числительные",
     html: `
-      <p><b>Личные местоимения по падежам (Nominativ — Dativ — Akkusativ):</b></p>
+      <p><b>Личные местоимения (Nominativ — Dativ — Akkusativ):</b></p>
       <table class="rule-table">
-        <tr><th>N (кто?)</th><th>D (кому?)</th><th>A (кого?)</th></tr>
-        <tr><td>ich</td><td>mir</td><td>mich</td></tr>
-        <tr><td>du</td><td>dir</td><td>dich</td></tr>
-        <tr><td>er / es</td><td>ihm</td><td>ihn / es</td></tr>
-        <tr><td>sie (она)</td><td>ihr</td><td>sie</td></tr>
-        <tr><td>wir</td><td>uns</td><td>uns</td></tr>
-        <tr><td>ihr (вы)</td><td>euch</td><td>euch</td></tr>
-        <tr><td>sie / Sie</td><td>ihnen / Ihnen</td><td>sie / Sie</td></tr>
+        <tr><th>N (кто?)</th><th>D (кому?)</th><th>A (кого?)</th><th>N (кто?)</th><th>D (кому?)</th><th>A (кого?)</th></tr>
+        <tr><td><code>ich</code></td><td><code>mir</code></td><td><code>mich</code></td><td><code>wir</code></td><td><code>uns</code></td><td><code>uns</code></td></tr>
+        <tr><td><code>du</code></td><td><code>dir</code></td><td><code>dich</code></td><td><code>ihr</code> (вы)</td><td><code>euch</code></td><td><code>euch</code></td></tr>
+        <tr><td><code>er / es</code></td><td><code>ihm</code></td><td><code>ihn / es</code></td><td><code>sie</code> (она/они)</td><td><code>ihr / ihnen</code></td><td><code>sie</code></td></tr>
       </table>
-      <p style="margin-top:8px;"><b>Притяжательные:</b> <i>mein, dein, sein, ihr, unser, euer, ihr, Ihr</i> (склоняются как артикль <i>ein / kein</i>).<br>
-      <b>Неопределённо-личное man</b> (переводится безлично, глагол в 3-м лице ед. ч.: <i>Hier spricht man Deutsch</i>).</p>
+      <ul class="rule-list">
+        <li><b>Предлоги с Dativ:</b> <code>mit, nach, aus, zu, von, bei, seit, gegenüber</code>.</li>
+        <li><b>Предлоги с Akkusativ:</b> <code>durch, für, ohne, um, gegen, bis, entlang</code>.</li>
+        <li><b>Двойное управление (in, an, auf, neben, hinter, über, unter, vor, zwischen):</b> вопрос <b>Wo?</b> (Где?) → <code>Dativ</code>; вопрос <b>Wohin?</b> (Куда?) → <code>Akkusativ</code>.</li>
+        <li><b>Порядковые числительные:</b> от 1 до 19 добавляем <code>-te</code> (<code>der zweite</code>), от 20 и выше — <code>-ste</code> (<code>der zwanzigste</code>). Исключения: <code>der erste</code> (1-й), <code>der dritte</code> (3-й), <code>der siebte</code> (7-й), <code>der achte</code> (8-й).</li>
+      </ul>
     `
   },
   {
-    title: "8. Предлоги и управление (Dativ, Akkusativ, Wo / Wohin)",
+    title: "8. Синтаксис: порядок слов и придаточные предложения",
     html: `
-      <p>• <b>Только Dativ:</b> <i>mit, nach, aus, zu, von, bei, seit, gegenüber</i>.<br>
-      • <b>Только Akkusativ:</b> <i>durch, für, ohne, um, gegen, bis, entlang</i>.<br>
-      • <b>Двойное управление (in, an, auf, neben, hinter, über, unter, vor, zwischen):</b><br>
-      — Вопрос <b>Wo?</b> (Где? покой) → <b>Dativ</b> (<i>Das Buch liegt auf dem Tisch</i>).<br>
-      — Вопрос <b>Wohin?</b> (Куда? движение) → <b>Akkusativ</b> (<i>Ich lege das Buch auf den Tisch</i>).</p>
+      <ul class="rule-list">
+        <li><b>Прямой и обратный порядок:</b> спрягаемый глагол всегда стоит на <b>2-м месте</b>. Если на 1-м месте стоит время или место, подлежащее идёт после глагола: <code>Heute gehe ich ins Kino</code>.</li>
+        <li><b>Союзы 0-й позиции (не меняют порядок слов):</b> <code>und, aber, oder, denn, sondern</code>.</li>
+        <li><b>Придаточные предложения (dass, weil, wenn, als, nachdem, damit, ob):</b> спрягаемый глагол уходит в <b>самый конец</b>: <code>Ich lerne Deutsch, weil ich nach Berlin fahren möchte</code>.</li>
+        <li><b>Разница als и wenn:</b> <code>als</code> ставится при однократном действии или периоде в прошлом (<code>Als ich sieben Jahre alt war...</code>); <code>wenn</code> — в настоящем, будущем или при многократном действии в прошлом.</li>
+      </ul>
     `
   },
   {
-    title: "9. Числительные (порядковые и даты в ОГЭ)",
+    title: "9. Словообразование ФИПИ (№29–34): суффиксы и приставки",
     html: `
-      <p><b>Образование порядковых числительных (какой по счёту?):</b><br>
-      • От 1 до 19: корень + <b>-te</b> (<i>der zweite, der neunte</i>).<br>
-      • От 20 и выше: корень + <b>-ste</b> (<i>der zwanzigste, der dreißigste</i>).<br>
-      • <b>Исключения:</b> <i>1 — der <b>erste</b>, 3 — der <b>dritte</b>, 7 — der <b>siebte</b>, 8 — der <b>achte</b></i>.<br>
-      • <b>В датах (когда?):</b> после <i>am</i> добавляется окончание <b>-n</b>: <i>am ersten Mai, am dritten Oktober</i>.</p>
+      <ul class="rule-list">
+        <li><b>Отрицание:</b> приставка <code>un-</code> (<code>glücklich → unglücklich</code>, <code>möglich → unmöglich</code>).</li>
+        <li><b>Суффиксы существительных:</b> от глаголов — <code>-ung</code> (<code>die Bildung</code>), <code>-er / -in</code> (<code>der Lehrer / die Lehrerin</code>); от прилагательных — <code>-heit</code> (<code>die Gesundheit</code>), <code>-keit</code> (<code>die Möglichkeit</code>); от существительных — <code>-schaft</code> (<code>die Freundschaft</code>).</li>
+        <li><b>Суффиксы прилагательных:</b> <code>-ig</code> (<code>sonnig, windig</code>), <code>-lich</code> (<code>freundlich, täglich</code>), <code>-isch</code> (<code>russisch, schulisch</code>), <code>-los</code> («без» чего-то: <code>arbeitslos, wolkenlos</code>), <code>-bar / -sam</code> (<code>essbar, sparsam</code>).</li>
+      </ul>
     `
   },
   {
-    title: "10. Синтаксис: порядок слов и придаточные предложения",
+    title: "10. Помощь по Аудированию ФИПИ (№1–11)",
     html: `
-      <p>• <b>Прямой порядок:</b> 1. Подлежащее — 2. Спрягаемый глагол — 3. Второстепенные члены — (в конце: Infinitiv / Partizip II / отделяемая приставка).<br>
-      • <b>Обратный порядок:</b> если на 1-м месте обстоятельство времени/места, на 2-м месте всё равно стоит глагол: <i>Heute <b>gehe</b> ich ins Kino</i>.<br>
-      • <b>Союзы без изменения порядка (0-я позиция):</b> <i>und, aber, oder, denn, sondern</i>.<br>
-      • <b>Придаточные предложения (dass, weil, wenn, als, nachdem, damit, ob):</b> спрягаемый глагол уходит в <b>самый конец</b>: <i>Ich lerne Deutsch, weil ich nach Berlin fahren <b>möchte</b></i>.<br>
-      • <b>als vs. wenn:</b> <i>als</i> — однократное действие в прошлом (<i>Als ich 10 Jahre alt war...</i>); <i>wenn</i> — многократное в прошлом или настоящее/будущее.</p>
+      <ul class="rule-list">
+        <li><b>Задания 1–4 (Сопоставление):</b> до прослушивания выдели ключевые слова в утверждениях. Остерегайся слов-ловушек — правильный ответ обычно передаётся <b>синонимами</b>, а суть высказывания может поменяться после союза <code>aber</code>.</li>
+        <li><b>Задания 6–11 (Заполнение анкеты — 1 слово):</b> в бланк вписывается строго <b>одно слово без артикля</b> (например: <code>Arzt</code>, а не <code>ein Arzt</code>).</li>
+        <li><b>Числительные в №6–11:</b> все цифры и даты записываются <b>словами</b> (например: <code>fünfzehn</code>, <code>Montag</code>, <code>Sommer</code>).</li>
+      </ul>
     `
   },
   {
-    title: "11. Словообразование ФИПИ (№29–34): суффиксы и приставки",
+    title: "11. Письмо другу (Задание №35): 6 шагов и связки",
     html: `
-      <p>• <b>Отрицание:</b> приставка <b>un-</b> (<i>glücklich → unglücklich, möglich → unmöglich</i>).<br>
-      • <b>Суффиксы существительных:</b><br>
-      — от глаголов: <b>-ung</b> (<i>bilden → die Bildung</i>), <b>-er / -ler / -in</b> (<i>lehren → der Lehrer / die Lehrerin</i>);<br>
-      — от прилагательных: <b>-heit</b> (<i>gesund → die Gesundheit</i>), <b>-keit</b> (<i>möglich → die Möglichkeit</i>);<br>
-      — от существительных: <b>-schaft</b> (<i>der Freund → die Freundschaft</i>), <b>-chen</b> (<i>das Haus → das Häuschen</i>);<br>
-      — интернациональные: <b>-ion, -ik, -ie, -um</b> (<i>die Tradition, die Musik, die Biologie, das Museum</i>).<br>
-      • <b>Суффиксы прилагательных:</b><br>
-      — <b>-ig</b> (<i>der Wind → windig, die Sonne → sonnig</i>);<br>
-      — <b>-lich</b> (<i>der Freund → freundlich, der Tag → täglich</i>);<br>
-      — <b>-isch</b> (<i>Russland → russisch, die Schule → schulisch</i>);<br>
-      — <b>-los</b> («без» чего-то: <i>die Arbeit → arbeitslos</i>);<br>
-      — <b>-bar / -sam</b> (<i>essen → essbar, sparen → sparsam</i>).</p>
+      <p><b>Объём:</b> 100–120 слов (строгие границы ФИПИ: <b>90–132 слова</b>). Если меньше 90 — ставят 0 баллов за всё письмо!</p>
+      <ul class="rule-list">
+        <li><b>1. Обращение (на отдельной строке, с запятой):</b><br><code>Lieber Max,</code> (к другу) / <code>Liebe Anna,</code> (к подруге). После запятой следующая строка начинается с маленькой буквы!</li>
+        <li><b>2. Благодарность за письмо + ссылка на прошлые контакты:</b><br><code>vielen Dank für deine E-Mail. Ich habe mich sehr gefreut, wieder von dir zu hören.</code></li>
+        <li><b>3. Переход к ответам на 3 вопроса друга (логические мостики):</b><br><code>In deiner E-Mail fragst du mich nach...</code> / <code>Gern beantworte ich deine Fragen.</code> / <code>Was ... angeht, so...</code> (Что касается..., то...).</li>
+        <li><b>4. Фразы для выражения мнения и совета:</b><br><code>Meiner Meinung nach...</code> (По моему мнению...), <code>Ich finde, dass...</code>, <code>An deiner Stelle würde ich...</code> (На твоём месте я бы...).</li>
+        <li><b>5. Завершение и надежда на будущие контакты (отдельный абзац):</b><br><code>Leider muss ich jetzt Schluss machen, weil ich noch Hausaufgaben machen muss. Schreib mir bald wieder!</code></li>
+        <li><b>6. Прощальная фраза (на отдельной строке БЕЗ запятой!) и подпись:</b><br><code>Viele Grüße</code> / <code>Liebe Grüße</code> / <code>Bis bald</code><br><code>Sasha</code> (только твоё имя, <b>без точки</b> в конце!).</li>
+      </ul>
     `
   },
   {
-    title: "12. Помощь по Аудированию ФИПИ (№1–11)",
+    title: "12. Устная часть (Задание 2 — Диалог-расспрос): клише ответов",
     html: `
-      <p><b>Задания 1–4 (Сопоставление высказываний):</b><br>
-      1. До прослушивания подчеркни ключевые слова в каждом утверждении (чем они отличаются друг от друга).<br>
-      2. Остерегайся <b>слов-ловушек</b>: если в аудио прозвучало то же самое слово, что и в пункте, это часто ловушка. Ищи <b>синонимы</b>!<br>
-      3. Слушай высказывание до конца — спикер может сначала сказать одно, а после слова <i>aber</i> (но) поменять мнение.</p>
-      <p style="margin-top:8px;"><b>Задания 6–11 (Заполнение таблицы — 1 слово):</b><br>
-      1. В бланк вписывается строго <b>ОДНО слово БЕЗ артикля</b> (если ответ <i>der Arzt</i>, пишем только <b>Arzt</b>).<br>
-      2. Числительные в заданиях 6–11 пишутся <b>словами</b> (например, <i>fünfzehn</i>, а не цифрой 15).<br>
-      3. Заранее по вопросу определи часть речи: <i>Wann?</i> (день недели/время года), <i>Wo?</i> (место/страна), <i>Beruf?</i> (профессия), <i>Hobby?</i> (увлечение).</p>
+      <p>В диалоге нужно ответить на 6 вопросов. Ответ должен быть <b>полным предложением</b> (нельзя отвечать одним словом <i>«Ja»</i> или <i>«Zwei»</i>!), на каждый ответ даётся 40 секунд:</p>
+      <ul class="rule-list">
+        <li><b>Как выиграть 2–3 секунды на обдумывание:</b><br><code>Das ist eine interessante Frage.</code> / <code>Ehrlich gesagt...</code> (Честно говоря...) / <code>Nun ja, ...</code></li>
+        <li><b>Если спрашивают о предпочтениях («Was machst du gern?»):</b><br><code>Am liebsten + глагол...</code> (<code>Am liebsten höre ich Musik und treibe Sport.</code>).</li>
+        <li><b>Если спрашивают «Warum?» (Почему?):</b><br>Используй <code>weil</code> (глагол в конец!) или <code>denn</code> (прямой порядок): <code>Ich lerne Deutsch, weil es mir Spaß macht.</code></li>
+        <li><b>Если спрашивают совет («Was kannst du mir empfehlen?»):</b><br><code>Ich empfehle dir, ... zu + Infinitiv.</code> или <code>Du solltest unbedingt...</code></li>
+        <li><b>Если не расслышал вопрос (можно переспросить 1 раз):</b><br><code>Entschuldigung, könnten Sie die Frage bitte wiederholen?</code></li>
+      </ul>
     `
   },
   {
-    title: "13. Шаблон и клише для Электронного письма ФИПИ (№35)",
+    title: "13. Устная часть (Задание 3 — Монолог): шаблон на 10–12 фраз",
     html: `
-      <p><b>Объём:</b> 100–120 слов (строго <b>90–132 слова</b>). Если меньше 90 — ставят 0 баллов за всё письмо!</p>
-      <p style="margin-top:8px;"><b>1. Обращение (отдельная строка, с запятой):</b><br>
-      <i>Lieber Max,</i> (мальчику) / <i>Liebe Anna,</i> (девочке) / <i>Hallo Max,</i></p>
-      <p style="margin-top:8px;"><b>2. Благодарность за письмо (с маленькой буквы после запятой):</b><br>
-      <i>vielen Dank für deine E-Mail! Ich habe mich sehr gefreut, wieder von dir zu hören.</i></p>
-      <p style="margin-top:8px;"><b>3. Связки для перехода к ответам на 3 вопроса:</b><br>
-      • <i>Du fragst mich nach ... (о чём спрашивает друг). Dazu möchte ich sagen, dass ...</i><br>
-      • <i>Was ... betrifft, ...</i> (Что касается ...)<br>
-      • <i>Übrigens, ...</i> (Кстати, ...)<br>
-      • <i>Außerdem ...</i> (Кроме того, ...) / <i>Deshalb ...</i> (Поэтому ...)<br>
-      • <i>Meiner Meinung nach ...</i> (По моему мнению, ...)</p>
-      <p style="margin-top:8px;"><b>4. Завершающая фраза (надежда на контакт):</b><br>
-      <i>Schreib mir bald wieder!</i> / <i>Ich warte auf deine Antwort.</i></p>
-      <p style="margin-top:8px;"><b>5. Прощание и подпись (на отдельных строках, БЕЗ точки в конце!):</b><br>
-      <i>Viele Grüße</i><br>
-      <i>Sasha</i> (только твоё имя, без фамилии и без точки)</p>
+      <p>Нужно построить связный монолог на 1,5–2 минуты (10–12 фраз), раскрыть все 4 пункта плана (особенно 4-й пункт про <b>твоё отношение к теме</b>!) и использовать средства логической связи:</p>
+      <ul class="rule-list">
+        <li><b>1. Вступление (обязательно!):</b><br><code>Ich möchte jetzt über das Thema «...» sprechen. Dieses Thema ist heute sehr aktuell und wichtig für Jugendliche.</code></li>
+        <li><b>2. Раскрытие 1-го и 2-го пунктов плана:</b><br><code>Zuerst möchte ich sagen, dass...</code> (Сначала я хочу сказать, что...)<br><code>Außerdem spielt ... eine große Rolle in meinem Leben.</code><br><code>Zum Beispiel...</code> (Например...)</li>
+        <li><b>3. Раскрытие 3-го пункта плана:</b><br><code>Was ... betrifft, so möchte ich betonen, dass...</code> (Что касается..., то хочу подчеркнуть, что...)</li>
+        <li><b>4. Раскрытие 4-го пункта (твоё отношение к теме — ловушка, за которую чаще всего снимают баллы!):</b><br><code>Persönlich finde ich ... sehr nützlich / spannend, weil...</code><br><code>Ich bin davon überzeugt, dass...</code> (Я убеждён в том, что...)</li>
+        <li><b>5. Заключение (обязательно!):</b><br><code>Zusammenfassend möchte ich sagen, dass ... für jeden Menschen wichtig ist. Das ist alles, was ich zu diesem Thema sagen wollte. Vielen Dank fürs Zuhören!</code></li>
+      </ul>
     `
   }
 ];
