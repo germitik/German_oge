@@ -514,9 +514,9 @@ let currentSheetIdx = -1;
 function generateNewExamSheet() {
   const gPool = (window.GRAMMAR_DATA || []).flatMap(t => t.tasks.map(x => ({ ...x, _tid: t.id })));
   const wPool = (window.WORDFORM_DATA || []).flatMap(t => t.tasks.map(x => ({ ...x, _tid: t.id })));
-  const g8 = [...gPool].sort(() => Math.random() - 0.5).slice(0, 8);
-  const w8 = [...wPool].sort(() => Math.random() - 0.5).slice(0, 8);
-  return { grammar: g8, wordform: w8, userAnswers: {}, checked: false };
+  const g9 = [...gPool].sort(() => Math.random() - 0.5).slice(0, 8);
+  const w6 = [...wPool].sort(() => Math.random() - 0.5).slice(0, 8);
+  return { grammar: g9, wordform: w6, userAnswers: {}, checked: false };
 }
 
 function startExamMix() {
