@@ -648,3 +648,30 @@ window.WRITING_DATA.push(
     { text: "In einem ___ Park kann man sich gut erholen.", word: "RUHIG", answer: "ruhigen", hint: "Dativ (где? in + Dat.), м. род (der Park), артикль einem → -en." }
   );
 })();
+(function() {
+  const t = window.GRAMMAR_DATA.find(x => x.id === "praesens");
+  if (!t) return;
+  t.tasks.push(
+    { text: "Mein Bruder ___ jeden Tag ein interessantes Buch.", word: "LESEN", answer: "liest", hint: "Сильный глагол lesen в 3-м лице ед.ч. (er) меняет корневую гласную e → ie: liest." },
+    { text: "Wohin ___ ihr am Wochenende mit dem Zug?", word: "FAHREN", answer: "fahrt", hint: "Во 2-м лице мн.ч. (ihr) умлаут не ставится → fahrt." },
+    { text: "Meine Schwester ___ sehr gut Englisch und Deutsch.", word: "SPRECHEN", answer: "spricht", hint: "Сильный глагол sprechen в 3-м лице ед.ч. меняет e → i: spricht." },
+    { text: "Warum ___ du so selten deine Großeltern?", word: "BESUCHEN", answer: "besuchst", hint: "Слабый глагол besuchen (du) → besuchst." },
+    { text: "Der kleine Junge ___ am liebsten Schokoladeneis.", word: "ESSEN", answer: "isst", hint: "Сильный глагол essen в 3-м лице ед.ч. меняет e → i: isst." },
+    { text: "Wie lange ___ du morgens am Sonntag?", word: "SCHLAFEN", answer: "schläfst", hint: "Сильный глагол schlafen во 2-м лице ед.ч. (du) получает умлаут: schläfst." },
+    { text: "Unsere Lehrerin ___ uns immer bei schweren Aufgaben.", word: "HELFEN", answer: "hilft", hint: "Сильный глагол helfen в 3-м лице ед.ч. меняет e → i: hilft." },
+    { text: "Was ___ du deiner Mutter zum Geburtstag?", word: "GEBEN", answer: "gibst", hint: "Сильный глагол geben во 2-м лице ед.ч. (du) меняет e → i: gibst." },
+    { text: "Er ___ jeden Morgen eine Tasse schwarzen Kaffee.", word: "NEHMEN", answer: "nimmt", hint: "Исключение nehmen в 3-м лице ед.ч.: меняет e → i и удваивает m: nimmt." },
+    { text: "Der Sportler ___ jeden Abend fünf Kilometer im Park.", word: "LAUFEN", answer: "läuft", hint: "Сильный глагол laufen в 3-м лице ед.ч. получает умлаут äu: läuft." },
+    { text: "___ du heute Abend den neuen Film im Fernsehen?", word: "SEHEN", answer: "Siehst", hint: "Сильный глагол sehen во 2-м лице ед.ч. (du) меняет e → ie: Siehst." },
+    { text: "Mein Vater ___ sehr gut Auto.", word: "FAHREN", answer: "fährt", hint: "Сильный глагол fahren в 3-м лице ед.ч. получает умлаут ä: fährt." },
+    { text: "Wann ___ der Unterricht in eurer Schule?", word: "BEGINNEN", answer: "beginnt", hint: "Слабый глагол beginnen в 3-м лице ед.ч. → beginnt." },
+    { text: "Die Kinder ___ im Sommer oft im Fluss.", word: "SCHWIMMEN", answer: "schwimmen", hint: "Множественное число (die Kinder = sie) → schwimmen." },
+    { text: "Du ___ heute eine sehr schöne Jacke!", word: "TRAGEN", answer: "trägst", hint: "Сильный глагол tragen во 2-м лице ед.ч. получает умлаут ä: trägst." },
+    { text: "Meine Oma ___ am Wochenende einen Apfelkuchen.", word: "BACKEN", answer: "bäckt", hint: "Сильный глагол backen в 3-м лице ед.ч. получает умлаут: bäckt (допускается также backt)." },
+    { text: "Warum ___ du so laut?", word: "RUFEN", answer: "rufst", hint: "Глагол rufen во 2-м лице ед.ч. не получает умлаут → rufst." },
+    { text: "Er ___ die Antwort auf diese Frage leider nicht.", word: "WISSEN", answer: "weiß", hint: "Неправильный глагол wissen в 3-м лице ед.ч. → weiß." },
+    { text: "Wir ___ uns morgen um fünf Uhr am Bahnhof.", word: "TREFFEN", answer: "treffen", hint: "1-е лицо мн.ч. (wir) совпадает с инфинитивом → treffen." },
+    { text: "Wen ___ du heute im Kino?", word: "TREFFEN", answer: "triffst", hint: "Сильный глагол treffen во 2-м лице ед.ч. меняет e → i: triffst." },
+    { text: "Das kleine Kind ___ schon gut lesen und schreiben.", word: "KÖNNEN", answer: "kann", hint: "Модальный глагол können в 3-м лице ед.ч. → kann." }
+  );
+})();
