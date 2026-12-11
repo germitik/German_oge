@@ -546,6 +546,9 @@ window.WRITING_DATA.push(
     { text: "Gestern ___ im Stadion ein spannendes Spiel gezeigt.", word: "WERDEN", answer: "wurde", hint: "Passiv Präteritum (вчера, ед. число) → wurde." },
     { text: "Die Schüler ___ vom Direktor für ihre Erfolge gelobt.", word: "WERDEN", answer: "wurden", hint: "Passiv Präteritum (множ. число, die Schüler) → wurden." },
     { text: "Im Sommer ___ hier viel Eis gegessen.", word: "WERDEN", answer: "wird", hint: "Passiv Präsens (неисчисляемое viel Eis = ед.ч.) → wird." }
+      ]);
+})();
+
     (function boostBlock4A() {
   const addTasks = (id, list) => {
     const t = window.GRAMMAR_DATA.find(x => x.id === id);
