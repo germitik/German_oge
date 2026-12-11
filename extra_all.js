@@ -675,3 +675,184 @@ window.WRITING_DATA.push(
     { text: "Das kleine Kind ___ schon gut lesen und schreiben.", word: "KÖNNEN", answer: "kann", hint: "Модальный глагол können в 3-м лице ед.ч. → kann." }
   );
 })();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_past");
+  if (!t) return;
+  t.tasks = t.tasks.filter(x => x.text && Array.isArray(x.options));
+  t.tasks.push(
+    { text: "В диалоге: — Was hast du am Wochenende gemacht? — Ich ___ mit Freunden Fußball gespielt.", options: ["habe", "bin", "war"], correctIdx: 0, hint: "В разговорном диалоге используем Perfekt. Глагол spielen не обозначает движение → haben." },
+    { text: "В рассказе о прошлом: Es war ein warmer Tag. Plötzlich ___ es stark zu regnen.", options: ["begann", "hat begonnen", "beginnt"], correctIdx: 0, hint: "Повествование о прошлом (сплошной рассказ) ведётся в Präteritum → begann." },
+    { text: "В диалоге: — Wann ___ du gestern nach Hause gekommen? — Um zehn Uhr abends.", options: ["bist", "hast", "warst"], correctIdx: 0, hint: "В диалоге используем Perfekt. Глагол kommen обозначает движение → sein (bist)." },
+    { text: "В биографии: Johann Wolfgang von Goethe ___ 1749 in Frankfurt am Main geboren.", options: ["wurde", "ist", "hat"], correctIdx: 0, hint: "Биографические факты в прошлом оформляются в Präteritum Passiv → wurde ... geboren." },
+    { text: "В диалоге: — Hast du den neuen Film schon ___? — Ja, er ist super!", options: ["gesehen", "sah", "gesieht"], correctIdx: 0, hint: "В вопросе в Perfekt после вспомогательного глагола hast нужен Partizip II → gesehen." },
+    { text: "В сказке: Es ___ einmal ein armer Müller, der drei Söhne hatte.", options: ["war", "ist gewesen", "hatte"], correctIdx: 0, hint: "В сказках и историях всегда используется Präteritum → war." },
+    { text: "В диалоге: — Wohin ___ ihr im letzten Sommer geflogen? — Nach Spanien.", options: ["seid", "habt", "wart"], correctIdx: 0, hint: "В диалоге — Perfekt. Глагол fliegen (полёт/перемещение) требует sein → seid." },
+    { text: "В рассказе: Als ich die Tür ___, sah ich meinen Hund auf dem Sofa.", options: ["öffnete", "habe geöffnet", "öffne"], correctIdx: 0, hint: "Придаточное с als в прошлом + рассказ → Präteritum (öffnete)." },
+    { text: "В диалоге: — Warum ___ du heute so spät aufgewacht? — Mein Wecker hat nicht geklingelt.", options: ["bist", "hast", "warst"], correctIdx: 0, hint: "Глагол aufwachen (просыпаться = смена состояния) в Perfekt требует sein → bist." },
+    { text: "В письме другу: Gestern ___ wir einen tollen Ausflug ans Meer gemacht.", options: ["haben", "sind", "machten"], correctIdx: 0, hint: "В личном письме о недавних событиях используется Perfekt (machen + haben)." },
+    { text: "В тексте о истории: Im Jahr 1989 ___ die Berliner Mauer.", options: ["fiel", "ist gefallen", "fallte"], correctIdx: 0, hint: "Исторические события в текстах описываются в Präteritum → fiel (от fallen)." },
+    { text: "В диалоге: — Wie lange ___ du auf den Bus gewartet? — Nur fünf Minuten.", options: ["hast", "bist", "wartetest"], correctIdx: 0, hint: "В диалоге — Perfekt. Глагол warten требует haben → hast." },
+    { text: "В рассказе: Der Junge nahm seinen Rucksack und ___ schnell zur Schule.", options: ["lief", "ist gelaufen", "laufte"], correctIdx: 0, hint: "Цепочка действий в рассказе (nahm ... und lief) идёт в Präteritum → lief." },
+    { text: "В диалоге: — Was ___ denn hier passiert? — Eine Vase ist heruntergefallen.", options: ["ist", "hat", "war"], correctIdx: 0, hint: "Глагол passieren (происходить) в Perfekt всегда требует sein → ist." },
+    { text: "В диалоге: — ___ du früher oft deine Großeltern besucht? — Ja, jeden Sommer.", options: ["Hast", "Bist", "Warst"], correctIdx: 0, hint: "В диалоге с Partizip II (besucht) нужен вспомогательный глагол haben → Hast." },
+    { text: "В рассказе: Während ich das Buch ___, schlief meine kleine Schwester ein.", options: ["las", "habe gelesen", "leste"], correctIdx: 0, hint: "Одновременные действия в прошлом в рассказе → Präteritum (las)." },
+    { text: "В диалоге: — Wo ___ du gestern Abend? Ich habe dich angerufen. — Im Kino.", options: ["warst", "bist gewesen", "hattest"], correctIdx: 0, hint: "Глагол sein в прошлом даже в диалогах чаще всего ставится в Präteritum → warst." },
+    { text: "В диалоге: — ___ ihr eure Hausaufgaben schon gemacht? — Ja, alles fertig!", options: ["Habt", "Seid", "Machtet"], correctIdx: 0, hint: "В диалоге — Perfekt (gemacht + haben) → Habt." },
+    { text: "В рассказе: Der alte Mann ___ auf der Bank und fütterte die Tauben.", options: ["saß", "hat gesessen", "sitzte"], correctIdx: 0, hint: "Описание обстановки в рассказе → Präteritum (saß от sitzen)." },
+    { text: "В диалоге: — Wohin ___ deine Eltern gestern gefahren? — Zu meiner Tante.", options: ["sind", "haben", "fuhren"], correctIdx: 0, hint: "В диалоге — Perfekt. Глагол fahren (движение) требует sein → sind." },
+    { text: "В диалоге: — Wie ___ dir das Konzert gestern gefallen? — Es war fantastisch!", options: ["hat", "ist", "gefiel"], correctIdx: 0, hint: "Глагол gefallen в Perfekt требует haben → hat." },
+    { text: "В рассказе: Plötzlich ___ das Telefon und ich nahm den Hörer ab.", options: ["klingelte", "hat geklingelt", "klingelt"], correctIdx: 0, hint: "Последовательность событий в прошлом в рассказе → Präteritum (klingelte)." },
+    { text: "В диалоге: — ___ du schon einmal in Berlin gewesen? — Nein, leider noch nicht.", options: ["Bist", "Hast", "Warst"], correctIdx: 0, hint: "В предложении уже есть Partizip II (gewesen), поэтому нужен вспомогательный глагол sein → Bist." },
+    { text: "В диалоге: — Was ___ du deiner Freundin zum Geburtstag geschenkt? — Eine Tasche.", options: ["hast", "bist", "schenktest"], correctIdx: 0, hint: "В диалоге с Partizip II (geschenkt) используем haben → hast." }
+  );
+})();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_past");
+  if (!t) return;
+  t.tasks.push(
+    { text: "В рассказе: Als Kind ___ ich jeden Tag mit meinem Hund im Wald.", options: ["spielte", "habe gespielt", "spiele"], correctIdx: 0, hint: "В рассказе о регулярных событиях детства используется Präteritum → spielte." },
+    { text: "В диалоге: — Warum ___ du gestern nicht zur Schule gekommen? — Ich war krank.", options: ["bist", "hast", "kamst"], correctIdx: 0, hint: "В диалоге — Perfekt. Глагол kommen (движение) требует sein → bist." },
+    { text: "В диалоге: — ___ ihr den Artikel in der Zeitung gelesen? — Ja, sehr interessant.", options: ["Habt", "Seid", "Last"], correctIdx: 0, hint: "В диалоге с Partizip II (gelesen) нужен глагол haben → Habt." },
+    { text: "В рассказе: Die Sonne ging unter und es ___ schnell dunkel.", options: ["wurde", "ist geworden", "werdete"], correctIdx: 0, hint: "Повествование о прошлом ведётся в Präteritum → wurde (от werden)." },
+    { text: "В диалоге: — Wann ___ der Zug aus München angekommen? — Vor zehn Minuten.", options: ["ist", "hat", "kam"], correctIdx: 0, hint: "Глагол ankommen (прибывать) в Perfekt требует sein → ist." },
+    { text: "В письме другу: Am Samstag ___ ich meine Oma im Krankenhaus besucht.", options: ["habe", "bin", "besuchte"], correctIdx: 0, hint: "В личном письме о недавних событиях используется Perfekt (besuchen + haben)." },
+    { text: "В рассказе: Er ___ seine Jacke an und ging schnell aus dem Haus.", options: ["zog", "hat gezogen", "ziehte"], correctIdx: 0, hint: "Цепочка действий в рассказе (zog ... an und ging) идёт в Präteritum → zog (от anziehen)." },
+    { text: "В диалоге: — Was ___ du heute Morgen zum Frühstück gegessen? — Ein Käsebrot.", options: ["hast", "bist", "aßt"], correctIdx: 0, hint: "В диалоге с Partizip II (gegessen) используем haben → hast." },
+    { text: "В рассказе: Niemand ___ die richtige Antwort auf diese schwere Frage.", options: ["wusste", "hat gewusst", "wisste"], correctIdx: 0, hint: "В связном тексте о прошлом используется Präteritum → wusste (от wissen)." },
+    { text: "В диалоге: — Wohin ___ dein Bruder nach dem Unterricht gelaufen? — Zum Sportplatz.", options: ["ist", "hat", "lief"], correctIdx: 0, hint: "Глагол laufen (бежать) в Perfekt требует sein → ist." },
+    { text: "В диалоге: — ___ du deinen Regenschirm wieder im Bus vergessen? — Leider ja!", options: ["Hast", "Bist", "Vergaßt"], correctIdx: 0, hint: "Глагол vergessen в Perfekt спрягается с haben → Hast." },
+    { text: "В рассказе: Wir ___ lange am Ufer des Sees und schauten auf das Wasser.", options: ["standen", "haben gestanden", "stehten"], correctIdx: 0, hint: "Описание ситуации в рассказе ведётся в Präteritum → standen (от stehen)." },
+    { text: "В диалоге: — Wie lange ___ ihr in den Alpen geblieben? — Genau zwei Wochen.", options: ["seid", "habt", "bliebt"], correctIdx: 0, hint: "Ловушка ФИПИ! Глагол bleiben (оставаться) в Perfekt всегда требует sein → seid." },
+    { text: "В диалоге: — Wer ___ dieses leckere Abendessen gekocht? — Meine Mutter.", options: ["hat", "ist", "kochte"], correctIdx: 0, hint: "В диалоге с Partizip II (gekocht) нужен глагол haben → hat." },
+    { text: "В рассказе: Der Tourist ___ nach dem Weg, aber niemand konnte ihm helfen.", options: ["fragte", "hat gefragt", "fragt"], correctIdx: 0, hint: "Повествование в рассказе ведётся в Präteritum → fragte." },
+    { text: "В диалоге: — Wann ___ du heute Morgen aufgestanden? — Schon um sechs Uhr.", options: ["bist", "hast", "standst"], correctIdx: 0, hint: "Глагол aufstehen (вставать = смена положения) в Perfekt требует sein → bist." },
+    { text: "В рассказе: Sie ___ den Brief zweimal und legte ihn dann auf den Tisch.", options: ["las", "hat gelesen", "leste"], correctIdx: 0, hint: "Цепочка действий в рассказе (las ... und legte) идёт в Präteritum → las." },
+    { text: "В диалоге: — ___ ihr gestern Abend im Theater gewesen? — Nein, wir waren zu Hause.", options: ["Seid", "Habt", "Wart"], correctIdx: 0, hint: "В предложении уже есть Partizip II (gewesen), поэтому нужен sein → Seid." },
+    { text: "В диалоге: — Warum ___ du mir nicht früher angerufen? — Ich hatte keine Zeit.", options: ["hast", "bist", "riefst"], correctIdx: 0, hint: "Глагол anrufen (звонить) в Perfekt требует haben → hast." },
+    { text: "В рассказе: Der Wind ___ stark und die Blätter fielen von den Bäumen.", options: ["wehte", "hat geweht", "weht"], correctIdx: 0, hint: "Описание природы в рассказе о прошлом → Präteritum (wehte)." },
+    { text: "В диалоге: — Was ___ denn in der Schule passiert? — Wir haben einen Test geschrieben.", options: ["ist", "hat", "passierte"], correctIdx: 0, hint: "Глагол passieren в Perfekt всегда требует sein → ist." },
+    { text: "В письме другу: Letztes Wochenende ___ wir unsere Verwandten auf dem Land besucht.", options: ["haben", "sind", "besuchten"], correctIdx: 0, hint: "В письме другу используем Perfekt (besuchen + haben) → haben." },
+    { text: "В рассказе: Er ___ mir die Hand und verabschiedete sich freundlich.", options: ["gab", "hat gegeben", "gebte"], correctIdx: 0, hint: "Последовательность действий в рассказе (gab ... und verabschiedete) → Präteritum (gab)." },
+    { text: "В диалоге: — Wohin ___ die Kinder nach der Schule gegangen? — In den Stadtpark.", options: ["sind", "haben", "gingen"], correctIdx: 0, hint: "Глагол gehen (идти) в Perfekt требует sein → sind." }
+  );
+})();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_past");
+  if (!t) return;
+  t.tasks.push(
+    { text: "В рассказе: Als wir am Bahnhof ___, fuhr der Zug gerade ab.", options: ["ankamen", "sind angekommen", "ankommten"], correctIdx: 0, hint: "В придаточном с als в рассказе о прошлом используется Präteritum → ankamen." },
+    { text: "В диалоге: — ___ du schon dein Zimmer aufgeräumt? — Ja, vor zehn Minuten.", options: ["Hast", "Bist", "Räumtest"], correctIdx: 0, hint: "Глагол aufräumen (убирать) в Perfekt требует haben → Hast." },
+    { text: "В диалоге: — Wann ___ dein Flugzeug in Berlin gelandet? — Um zwölf Uhr mittags.", options: ["ist", "hat", "landete"], correctIdx: 0, hint: "Глагол landen (приземляться = движение) в Perfekt требует sein → ist." },
+    { text: "В рассказе: Das kleine Mädchen ___ vor Freude und umarmte seine Mutter.", options: ["lachte", "hat gelacht", "lacht"], correctIdx: 0, hint: "Цепочка действий в рассказе (lachte ... und umarmte) → Präteritum (lachte)." },
+    { text: "В диалоге: — Warum ___ ihr gestern so früh nach Hause gegangen? — Wir waren müde.", options: ["seid", "habt", "gingt"], correctIdx: 0, hint: "Глагол gehen в Perfekt требует sein → seid." },
+    { text: "В рассказе: Im 19. Jahrhundert ___ viele Menschen aus Europa nach Amerika aus.", options: ["wanderten", "sind ausgewandert", "wanderte"], correctIdx: 0, hint: "Исторические события в текстах описываются в Präteritum → wanderten." },
+    { text: "В диалоге: — Was ___ du im Supermarkt gekauft? — Obst, Käse und frisches Brot.", options: ["hast", "bist", "kauftest"], correctIdx: 0, hint: "Глагол kaufen в Perfekt требует haben → hast." },
+    { text: "В диалоге: — ___ du gestern Abend lange ferngesehen? — Nein, nur eine halbe Stunde.", options: ["Hast", "Bist", "Sahst"], correctIdx: 0, hint: "Глагол fernsehen (смотреть телевизор) в Perfekt требует haben → Hast." },
+    { text: "В рассказе: Der Hund ___ laut, als er den fremden Mann im Garten sah.", options: ["bellte", "hat gebellt", "bellt"], correctIdx: 0, hint: "Повествование о прошлом в рассказе → Präteritum (bellte)." },
+    { text: "В диалоге: — Wohin ___ dein Vater heute Morgen gefahren? — Ins Büro.", options: ["ist", "hat", "fuhr"], correctIdx: 0, hint: "Глагол fahren (движение) в Perfekt требует sein → ist." },
+    { text: "В письме другу: Gestern ___ ich einen langen Brief von meiner Brieffreundin bekommen.", options: ["habe", "bin", "bekam"], correctIdx: 0, hint: "В письме другу используем Perfekt (bekommen + haben) → habe." },
+    { text: "В рассказе: Wir ___ den ganzen Abend am Lagerfeuer und sangen alte Lieder.", options: ["saßen", "haben gesessen", "sitzten"], correctIdx: 0, hint: "Описание обстановки в рассказе о прошлом → Präteritum (saßen от sitzen)." },
+    { text: "В диалоге: — Wie schnell ___ du diesen langen Text übersetzt? — In zwanzig Minuten.", options: ["hast", "bist", "übersetztest"], correctIdx: 0, hint: "Глагол übersetzen в Perfekt требует haben → hast." },
+    { text: "В диалоге: — ___ ihr im Urlaub viel im Meer geschwommen? — Ja, jeden Tag!", options: ["Seid", "Habt", "Schwammt"], correctIdx: 0, hint: "Глагол schwimmen (плавать = движение) в Perfekt требует sein → Seid." },
+    { text: "В рассказе: Der Lehrer ___ die Tür und begrüßte alle Schüler freundlich.", options: ["schloss", "hat geschlossen", "schließte"], correctIdx: 0, hint: "Цепочка действий в рассказе (schloss ... und begrüßte) → Präteritum (schloss)." },
+    { text: "В диалоге: — Wann ___ der Unterricht heute begonnen? — Pünktlich um acht Uhr.", options: ["hat", "ist", "begann"], correctIdx: 0, hint: "Ловушка ФИПИ! Глагол beginnen (начинаться) в Perfekt требует haben → hat." },
+    { text: "В рассказе: Er ___ den Schlüssel in die Tasche und verließ schnell das Gebäude.", options: ["steckte", "hat gesteckt", "steckt"], correctIdx: 0, hint: "Последовательность действий в рассказе → Präteritum (steckte)." },
+    { text: "В диалоге: — Warum ___ du heute ohne Jacke gekommen? Es ist kalt! — Ich habe sie vergessen.", options: ["bist", "hast", "kamst"], correctIdx: 0, hint: "Глагол kommen в Perfekt требует sein → bist." },
+    { text: "В диалоге: — ___ du schon einmal auf dem höchsten Berg Deutschlands gewesen? — Ja, im Sommer.", options: ["Bist", "Hast", "Warst"], correctIdx: 0, hint: "С Partizip II (gewesen) используем вспомогательный глагол sein → Bist." },
+    { text: "В рассказе: Die Katze ___ leise auf das Fensterbrett und schaute auf die Straße.", options: ["sprang", "ist gesprungen", "springte"], correctIdx: 0, hint: "Цепочка действий в рассказе (sprang ... und schaute) → Präteritum (sprang)." },
+    { text: "В диалоге: — Wer ___ dir bei dieser schweren Matheaufgabe geholfen? — Mein älterer Bruder.", options: ["hat", "ist", "half"], correctIdx: 0, hint: "Глагол helfen в Perfekt требует haben → hat." },
+    { text: "В рассказе: Damals ___ es noch keine Smartphones und kein schnelles Internet.", options: ["gab", "hat gegeben", "gebte"], correctIdx: 0, hint: "Конструкция es gibt в рассказе о прошлом ставится в Präteritum → es gab." },
+    { text: "В диалоге: — Wohin ___ deine Schwester nach dem Abitur gezogen? — Nach Hamburg.", options: ["ist", "hat", "zog"], correctIdx: 0, hint: "Глагол umziehen / ziehen (переезжать = смена места) в Perfekt требует sein → ist." }
+  );
+})();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_passiv");
+  if (!t) return;
+  t.tasks = t.tasks.filter(x => x.text && Array.isArray(x.options));
+  t.tasks.push(
+    { text: "Das neue Museum ___ nächstes Jahr im Zentrum eröffnet.", options: ["wird", "werden", "hat"], correctIdx: 0, hint: "Музей открывают (действие над предметом, ед. число) → Passiv Präsens: wird." },
+    { text: "Der bekannte Architekt ___ dieses Museum im vorigen Jahrhundert.", options: ["baute", "wurde gebaut", "wird gebaut"], correctIdx: 0, hint: "Архитектор сам построил музей (активное действие в прошлом) → Aktiv Präteritum: baute." },
+    { text: "In der Bäckerei ___ jeden Morgen frische Brötchen gebacken.", options: ["werden", "wird", "backen"], correctIdx: 0, hint: "Булочки выпекают (множ. число, Passiv Präsens) → werden." },
+    { text: "Meine Oma ___ am Sonntag einen leckeren Apfelkuchen.", options: ["bäckt", "wird gebacken", "wurde gebacken"], correctIdx: 0, hint: "Бабушка сама печёт пирог (активное действие) → Aktiv Präsens: bäckt." },
+    { text: "Diese Briefe ___ gestern von der Sekretärin geschrieben.", options: ["wurden", "wurde", "schrieben"], correctIdx: 0, hint: "Письма были написаны секретарём (множ. число, вчера) → Passiv Präteritum: wurden." },
+    { text: "Die Sekretärin ___ gestern alle wichtigen Briefe.", options: ["schrieb", "wurde geschrieben", "wird geschrieben"], correctIdx: 0, hint: "Секретарь сама написала письма → Aktiv Präteritum: schrieb." },
+    { text: "In Deutschland ___ sehr viel Brot und Käse gegessen.", options: ["wird", "werden", "isst"], correctIdx: 0, hint: "Хлеб и сыр едят (неисчисляемое = ед. число, Passiv Präsens) → wird." },
+    { text: "Die Touristen ___ im Restaurant traditionelle deutsche Gerichte.", options: ["essen", "werden gegessen", "wird gegessen"], correctIdx: 0, hint: "Туристы сами едят блюда → Aktiv Präsens: essen." },
+    { text: "Das Fenster ___ vor einer Stunde vom Lehrer geöffnet.", options: ["wurde", "wurden", "öffnete"], correctIdx: 0, hint: "Окно было открыто учителем (ед. число, час назад) → Passiv Präteritum: wurde." },
+    { text: "Der Lehrer ___ das Fenster, weil es im Klassenzimmer warm war.", options: ["öffnete", "wurde geöffnet", "wird geöffnet"], correctIdx: 0, hint: "Учитель сам открыл окно → Aktiv Präteritum: öffnete." },
+    { text: "Die Bücher ___ in der Schulbibliothek kostenlos ausgeliehen.", options: ["werden", "wird", "leihen"], correctIdx: 0, hint: "Книги выдают (множ. число, Passiv Präsens) → werden." },
+    { text: "Viele Schüler ___ sich vor den Prüfungen Lehrbücher aus.", options: ["leihen", "werden ausgeliehen", "wird ausgeliehen"], correctIdx: 0, hint: "Ученики сами берут учебники → Aktiv Präsens: leihen." },
+    { text: "Alle Tickets für das Konzert ___ schon gestern verkauft.", options: ["wurden", "wurde", "verkauften"], correctIdx: 0, hint: "Билеты были проданы (множ. число, вчера) → Passiv Präteritum: wurden." },
+    { text: "Die Kassiererin ___ gestern alle Tickets in einer Stunde.", options: ["verkaufte", "wurde verkauft", "werden verkauft"], correctIdx: 0, hint: "Кассир сама продала все билеты → Aktiv Präteritum: verkaufte." },
+    { text: "Hier ___ Deutsch, Englisch und Französisch gesprochen.", options: ["wird", "werden", "spricht"], correctIdx: 0, hint: "Безличный Passiv с наречием hier требует форму 3-го лица ед. числа → wird." },
+    { text: "Unsere Nachbarn ___ fließend drei Fremdsprachen.", options: ["sprechen", "werden gesprochen", "wird gesprochen"], correctIdx: 0, hint: "Соседи сами говорят на языках → Aktiv Präsens: sprechen." },
+    { text: "Das Zimmer im Hotel ___ jeden Tag sauber gemacht.", options: ["wird", "werden", "macht"], correctIdx: 0, hint: "Комнату убирают каждый день (ед. число, Passiv Präsens) → wird." },
+    { text: "Ich ___ mein Zimmer immer am Samstagvormittag sauber.", options: ["mache", "werde gemacht", "wird gemacht"], correctIdx: 0, hint: "Я сам убираю свою комнату → Aktiv Präsens: mache." },
+    { text: "Wann ___ diese berühmte Kirche in Dresden gebaut?", options: ["wurde", "wurden", "baute"], correctIdx: 0, hint: "Церковь была построена в прошлом (ед. число) → Passiv Präteritum: wurde." },
+    { text: "Im Winter ___ die Straßen in der Stadt regelmäßig geräumt.", options: ["werden", "wird", "räumen"], correctIdx: 0, hint: "Улицы расчищают (множ. число, Passiv Präsens) → werden." },
+    { text: "Der Hausmeister ___ morgens den Schnee vor der Schule.", options: ["räumt", "wird geräumt", "wurde geräumt"], correctIdx: 0, hint: "Дворник сам убирает снег → Aktiv Präsens: räumt." },
+    { text: "Der Text ___ von den Schülern ohne Wörterbuch übersetzt.", options: ["wurde", "wurden", "übersetzte"], correctIdx: 0, hint: "Текст был переведён учениками (ед. число) → Passiv Präteritum: wurde." },
+    { text: "Mein Freund ___ diesen Artikel in zwanzig Minuten.", options: ["übersetzte", "wurde übersetzt", "wird übersetzt"], correctIdx: 0, hint: "Друг сам перевёл статью → Aktiv Präteritum: übersetzte." },
+    { text: "In diesem Werk ___ moderne Elektroautos produziert.", options: ["werden", "wird", "produzieren"], correctIdx: 0, hint: "Электромобили производятся (множ. число, Passiv Präsens) → werden." }
+  );
+})();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_passiv");
+  if (!t) return;
+  t.tasks.push(
+    { text: "Die Zeitung ___ jeden Morgen von meinem Großvater gelesen.", options: ["wird", "werden", "liest"], correctIdx: 0, hint: "Газета читается дедушкой (ед. число, Passiv Präsens) → wird." },
+    { text: "Mein Großvater ___ jeden Morgen beim Frühstück die Zeitung.", options: ["liest", "wird gelesen", "wurde gelesen"], correctIdx: 0, hint: "Дедушка сам читает газету → Aktiv Präsens: liest." },
+    { text: "Das Paket ___ gestern pünktlich vom Kurier geliefert.", options: ["wurde", "wurden", "lieferte"], correctIdx: 0, hint: "Посылка была доставлена курьером (ед. число, вчера) → Passiv Präteritum: wurde." },
+    { text: "Der Kurier ___ gestern das schwere Paket bis an die Tür.", options: ["lieferte", "wurde geliefert", "wird geliefert"], correctIdx: 0, hint: "Курьер сам доставил посылку → Aktiv Präteritum: lieferte." },
+    { text: "Im Herbst ___ in den Gärten viele Äpfel geerntet.", options: ["werden", "wird", "ernten"], correctIdx: 0, hint: "Яблоки собирают (множ. число, Passiv Präsens) → werden." },
+    { text: "Unsere Familie ___ im September alle Äpfel im Garten.", options: ["erntet", "wird geerntet", "wurden geerntet"], correctIdx: 0, hint: "Семья сама собирает урожай (ед. число) → Aktiv Präsens: erntet." },
+    { text: "Das Mittagessen ___ in der Schulmensa um dreizehn Uhr serviert.", options: ["wird", "werden", "serviert"], correctIdx: 0, hint: "Обед подаётся (ед. число, Passiv Präsens) → wird." },
+    { text: "Die Köchin ___ den Schülern eine warme Gemüsesuppe.", options: ["serviert", "wird serviert", "werden serviert"], correctIdx: 0, hint: "Повар сама подаёт суп → Aktiv Präsens: serviert." },
+    { text: "Die alten Häuser im Zentrum ___ letztes Jahr schön renoviert.", options: ["wurden", "wurde", "renovierten"], correctIdx: 0, hint: "Дома были отремонтированы (множ. число, в прошлом году) → Passiv Präteritum: wurden." },
+    { text: "Die Bauarbeiter ___ im Sommer die Fassade unserer Schule.", options: ["renovierten", "wurde renoviert", "werden renoviert"], correctIdx: 0, hint: "Строители сами отремонтировали фасад → Aktiv Präteritum: renovierten." },
+    { text: "In diesem Geschäft ___ nur frische Lebensmittel verkauft.", options: ["werden", "wird", "verkaufen"], correctIdx: 0, hint: "Продукты продаются (множ. число, Passiv Präsens) → werden." },
+    { text: "Der Verkäufer ___ uns frische Erdbeeren und Kirschen.", options: ["verkauft", "wird verkauft", "werden verkauft"], correctIdx: 0, hint: "Продавец сам продаёт ягоды → Aktiv Präsens: verkauft." },
+    { text: "Der Fehler ___ sofort vom Computerprogramm korrigiert.", options: ["wurde", "wurden", "korrigierte"], correctIdx: 0, hint: "Ошибка была исправлена программой (ед. число) → Passiv Präteritum: wurde." },
+    { text: "Unsere Lehrerin ___ abends alle Kontrollarbeiten der Klasse.", options: ["korrigierte", "wurde korrigiert", "wird korrigiert"], correctIdx: 0, hint: "Учительница сама проверила работы → Aktiv Präteritum: korrigierte." },
+    { text: "In vielen Ländern ___ Englisch schon in der Grundschule gelernt.", options: ["wird", "werden", "lernt"], correctIdx: 0, hint: "Английский язык изучается (ед. число, Passiv Präsens) → wird." },
+    { text: "Meine kleine Schwester ___ seit zwei Jahren Englisch.", options: ["lernt", "wird gelernt", "wurde gelernt"], correctIdx: 0, hint: "Сестра сама учит английский → Aktiv Präsens: lernt." },
+    { text: "Alle Fragen ___ vom Direktor ausführlich beantwortet.", options: ["wurden", "wurde", "beantworteten"], correctIdx: 0, hint: "На все вопросы ответил директор (множ. число, Passiv Präteritum) → wurden." },
+    { text: "Der Direktor ___ geduldig alle Fragen der Eltern.", options: ["beantwortete", "wurde beantwortet", "werden beantwortet"], correctIdx: 0, hint: "Директор сам ответил на вопросы → Aktiv Präteritum: beantwortete." },
+    { text: "Die Blumen im Klassenzimmer ___ zweimal pro Woche gegossen.", options: ["werden", "wird", "gießen"], correctIdx: 0, hint: "Цветы поливают (множ. число, Passiv Präsens) → werden." },
+    { text: "Wer ___ in eurer Familie die Zimmerpflanzen?", options: ["gießt", "wird gegossen", "werden gegossen"], correctIdx: 0, hint: "Кто сам поливает растения? (активное действие, 3 л. ед.ч.) → Aktiv Präsens: gießt." },
+    { text: "Dieser berühmte Roman ___ in über fünfzig Sprachen übersetzt.", options: ["wurde", "wurden", "übersetzte"], correctIdx: 0, hint: "Роман был переведён (ед. число, Passiv Präteritum) → wurde." },
+    { text: "Das Licht im Flur ___ abends um zehn Uhr ausgemacht.", options: ["wird", "werden", "macht"], correctIdx: 0, hint: "Свет выключается (ед. число, Passiv Präsens) → wird." },
+    { text: "Ich ___ immer das Licht aus, wenn ich das Zimmer verlasse.", options: ["mache", "werde ausgemacht", "wird ausgemacht"], correctIdx: 0, hint: "Я сам выключаю свет → Aktiv Präsens: mache." },
+    { text: "Vor hundert Jahren ___ hier eine große Brücke über den Fluss gebaut.", options: ["wurde", "wurden", "baute"], correctIdx: 0, hint: "Мост был построен 100 лет назад (ед. число) → Passiv Präteritum: wurde." }
+  );
+})();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_passiv");
+  if (!t) return;
+  t.tasks.push(
+    { text: "Die Geschenke ___ am Heiligabend unter den Weihnachtsbaum gelegt.", options: ["werden", "wird", "legen"], correctIdx: 0, hint: "Подарки кладутся под ёлку (множ. число, Passiv Präsens) → werden." },
+    { text: "Die Eltern ___ die Geschenke heimlich unter den Tannenbaum.", options: ["legen", "werden gelegt", "wird gelegt"], correctIdx: 0, hint: "Родители сами кладут подарки → Aktiv Präsens: legen." },
+    { text: "Das Auto meines Vaters ___ gestern in der Werkstatt repariert.", options: ["wurde", "wurden", "reparierte"], correctIdx: 0, hint: "Машина была отремонтирована в мастерской (ед. число, вчера) → Passiv Präteritum: wurde." },
+    { text: "Der Mechaniker ___ das kaputte Auto in nur zwei Stunden.", options: ["reparierte", "wurde repariert", "wird repariert"], correctIdx: 0, hint: "Механик сам починил машину → Aktiv Präteritum: reparierte." },
+    { text: "In dieser Fabrik ___ hochwertige Möbel aus Holz hergestellt.", options: ["werden", "wird", "herstellen"], correctIdx: 0, hint: "Мебель производится (множ. число, Passiv Präsens) → werden." },
+    { text: "Diese Firma ___ moderne Möbel für Schulen und Büros her.", options: ["stellt", "wird hergestellt", "werden hergestellt"], correctIdx: 0, hint: "Фирма сама производит мебель (глагол herstellen с отделяемой приставкой) → Aktiv Präsens: stellt." },
+    { text: "Der Vertrag ___ gestern von beiden Direktoren unterschrieben.", options: ["wurde", "wurden", "unterschrieb"], correctIdx: 0, hint: "Договор был подписан директорами (ед. число, вчера) → Passiv Präteritum: wurde." },
+    { text: "Der Direktor ___ alle wichtigen Dokumente am Morgen.", options: ["unterschrieb", "wurde unterschrieben", "wird unterschrieben"], correctIdx: 0, hint: "Директор сам подписал документы → Aktiv Präteritum: unterschrieb." },
+    { text: "Am Wochenende ___ im Stadtpark oft kostenlose Konzerte organisiert.", options: ["werden", "wird", "organisieren"], correctIdx: 0, hint: "Концерты организуются (множ. число, Passiv Präsens) → werden." },
+    { text: "Unsere Schule ___ jedes Jahr ein großes Frühlingsfest.", options: ["organisiert", "wird organisiert", "werden organisiert"], correctIdx: 0, hint: "Школа сама организует праздник → Aktiv Präsens: organisiert." },
+    { text: "Die Einladungen zur Party ___ schon vor zwei Wochen verschickt.", options: ["wurden", "wurde", "verschickten"], correctIdx: 0, hint: "Приглашения были разосланы две недели назад (множ. число) → Passiv Präteritum: wurden." },
+    { text: "Anna ___ gestern alle Einladungen an ihre Klassenkameraden.", options: ["verschickte", "wurde verschickt", "werden verschickt"], correctIdx: 0, hint: "Анна сама разослала приглашения → Aktiv Präteritum: verschickte." },
+    { text: "Das Museum ___ jeden Montag für Besucher geschlossen.", options: ["wird", "werden", "schließt"], correctIdx: 0, hint: "Музей закрывается каждый понедельник (ед. число, Passiv Präsens) → wird." },
+    { text: "Der Verkäufer ___ seinen Laden immer um neunzehn Uhr.", options: ["schließt", "wird geschlossen", "wurde geschlossen"], correctIdx: 0, hint: "Продавец сам закрывает магазин → Aktiv Präsens: schließt." },
+    { text: "Im Sommer ___ hier am Strand viel Eis und Limonade verkauft.", options: ["wird", "werden", "verkauft"], correctIdx: 0, hint: "Мороженое и лимонад продаются (неисчисляемые = ед. число, Passiv Präsens) → wird." },
+    { text: "Die Tür des Hauses ___ abends von innen abgeschlossen.", options: ["wird", "werden", "schließt"], correctIdx: 0, hint: "Дверь запирается изнутри (ед. число, Passiv Präsens) → wird." },
+    { text: "Mein Vater ___ immer die Haustür ab, bevor wir schlafen gehen.", options: ["schließt", "wird abgeschlossen", "wurde abgeschlossen"], correctIdx: 0, hint: "Папа сам запирает дверь (глагол abschließen с отделяемой приставкой) → Aktiv Präsens: schließt." },
+    { text: "Gestern ___ im Kino ein spannender Abenteuerfilm gezeigt.", options: ["wurde", "wurden", "zeigte"], correctIdx: 0, hint: "Фильм показывали в кинотеатре вчера (ед. число) → Passiv Präteritum: wurde." },
+    { text: "Unser Lehrer ___ uns im Unterricht einen kurzen Dokumentarfilm.", options: ["zeigte", "wurde gezeigt", "wird gezeigt"], correctIdx: 0, hint: "Учитель сам показал нам фильм → Aktiv Präteritum: zeigte." },
+    { text: "Die neuen Regeln ___ den Schülern am Anfang des Schuljahres erklärt.", options: ["werden", "wird", "erklären"], correctIdx: 0, hint: "Новые правила объясняются ученикам (множ. число, Passiv Präsens) → werden." },
+    { text: "Die Trainerin ___ den Kindern die Regeln des neuen Spiels.", options: ["erklärt", "wird erklärt", "werden erklärt"], correctIdx: 0, hint: "Тренер сама объясняет правила → Aktiv Präsens: erklärt." },
+    { text: "Alle Bücher ___ pünktlich in die Bibliothek zurückgebracht.", options: ["wurden", "wurde", "zurückbrachten"], correctIdx: 0, hint: "Все книги были возвращены в библиотеку (множ. число) → Passiv Präteritum: wurden." },
+    { text: "Ich ___ gestern die geliehenen Bücher in die Bibliothek zurück.", options: ["brachte", "wurde zurückgebracht", "wird zurückgebracht"], correctIdx: 0, hint: "Я сам отнёс книги обратно (глагол zurückbringen) → Aktiv Präteritum: brachte." },
+    { text: "In diesem Restaurant ___ nur frische Bio-Produkte verwendet.", options: ["werden", "wird", "verwenden"], correctIdx: 0, hint: "Биопродукты используются (множ. число, Passiv Präsens) → werden." }
+  );
+})();
