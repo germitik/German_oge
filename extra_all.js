@@ -856,3 +856,61 @@ window.WRITING_DATA.push(
     { text: "In diesem Restaurant ___ nur frische Bio-Produkte verwendet.", options: ["werden", "wird", "verwenden"], correctIdx: 0, hint: "Биопродукты используются (множ. число, Passiv Präsens) → werden." }
   );
 })();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_conj");
+  if (!t) return;
+  t.tasks = t.tasks.filter(x => x.text && Array.isArray(x.options));
+  t.tasks.push(
+    { text: "___ es morgen regnet, bleiben wir zu Hause.", options: ["Wenn", "Als", "Wann"], correctIdx: 0, hint: "Условие в будущем времени («Если завтра пойдёт дождь...») → Wenn." },
+    { text: "___ ich gestern nach Hause kam, schlief mein Bruder schon.", options: ["Als", "Wenn", "Wann"], correctIdx: 0, hint: "Однократное событие в прошлом («Когда я вчера пришёл...») → Als." },
+    { text: "Kannst du mir sagen, ___ der Zug nach Berlin abfährt?", options: ["wann", "wenn", "als"], correctIdx: 0, hint: "Косвенный вопрос о времени («во сколько / когда отправляется») → wann." },
+    { text: "Ich lerne Deutsch, ___ ich in Deutschland studieren möchte.", options: ["weil", "denn", "deshalb"], correctIdx: 0, hint: "Глагол (möchte) стоит в самом конце придаточного → союз weil." },
+    { text: "Er geht heute nicht in die Schule, ___ er ist krank.", options: ["denn", "weil", "obwohl"], correctIdx: 0, hint: "Прямой порядок слов (глагол ist на 2-м месте) → союз denn." },
+    { text: "Ich habe heute leider ___ Geld dabei.", options: ["kein", "nicht", "keine"], correctIdx: 0, hint: "Отрицание существительного без артикля (das Geld, ср. род) → kein." },
+    { text: "Dieses Buch ist ___ interessant, ich lese es nicht weiter.", options: ["nicht", "kein", "keine"], correctIdx: 0, hint: "Отрицание прилагательного (interessant) → строго nicht." },
+    { text: "___ gehst du am Samstagabend? — Ins Kino mit Freunden.", options: ["Wohin", "Wo", "Woher"], correctIdx: 0, hint: "Вопрос о направлении движения («Куда ты идёшь?») → Wohin." },
+    { text: "___ liegt mein Smartphone? — Auf dem Schreibtisch.", options: ["Wo", "Wohin", "Woher"], correctIdx: 0, hint: "Вопрос о местонахождении («Где лежит?») → Wo." },
+    { text: "Ich hänge das neue Bild an ___ Wand.", options: ["die", "der", "dem"], correctIdx: 0, hint: "Вопрос Wohin? (вешаю куда? на стену) → Akkusativ, ж. род (die Wand) → die." },
+    { text: "Das Bild hängt schon an ___ Wand.", options: ["der", "die", "den"], correctIdx: 0, hint: "Вопрос Wo? (висит где? на стене) → Dativ, ж. род (die Wand) → der." },
+    { text: "Sie fragt mich, ___ ich morgen Zeit für sie habe.", options: ["ob", "dass", "wenn"], correctIdx: 0, hint: "Косвенный вопрос без вопросительного слова («есть ли у меня время») → ob." },
+    { text: "Ich weiß genau, ___ du diese Prüfung gut bestehst.", options: ["dass", "ob", "weil"], correctIdx: 0, hint: "Утверждение («я знаю, что ты сдашь») → dass." },
+    { text: "___ meine Oma jung war, lebte sie auf dem Land.", options: ["Als", "Wenn", "Wann"], correctIdx: 0, hint: "Период в прошлом («Когда бабушка была молодой») → Als." },
+    { text: "Immer ___ ich nach Berlin fahre, besuche ich das Brandenburger Tor.", options: ["wenn", "als", "wann"], correctIdx: 0, hint: "Повторяющееся действие (есть слово immer — «всякий раз, когда») → wenn." },
+    { text: "Wir haben im Sommer ___ Zeit für Computerspiele.", options: ["keine", "nicht", "kein"], correctIdx: 0, hint: "Отрицание существительного ж. рода (die Zeit, Akk.) → keine." },
+    { text: "Mein Bruder spielt heute ___ Fußball, er macht Hausaufgaben.", options: ["nicht", "kein", "keinen"], correctIdx: 0, hint: "Словосочетание Fußball spielen отрицается через nicht (так как это единое действие)." },
+    { text: "Es regnet stark, ___ nehme ich meinen Regenschirm mit.", options: ["deshalb", "weil", "denn"], correctIdx: 0, hint: "Сразу после пропуска стоит глагол (nehme) → наречие-союз deshalb." },
+    { text: "___ er müde war, machte er alle Aufgaben bis zum Ende.", options: ["Obwohl", "Deshalb", "Denn"], correctIdx: 0, hint: "Значение уступки («Хотя он устал...») + глагол в конце → Obwohl." },
+    { text: "Ich treibe viel Sport, ___ gesund und fit zu bleiben.", options: ["um", "damit", "für"], correctIdx: 0, hint: "Инфинитивный оборот с zu (zu bleiben) → конструкция um ... zu." },
+    { text: "Die Mutter spricht leise, ___ das kleine Kind nicht aufwacht.", options: ["damit", "um", "dass"], correctIdx: 0, hint: "Разные подлежащие (Mutter и Kind) и личный глагол в конце → союз damit." },
+    { text: "Die Katze springt unter ___ Tisch.", options: ["den", "dem", "der"], correctIdx: 0, hint: "Вопрос Wohin? (прыгает куда? под стол) → Akkusativ, м. род (der Tisch) → den." },
+    { text: "Die Katze schläft ruhig unter ___ Tisch.", options: ["dem", "den", "der"], correctIdx: 0, hint: "Вопрос Wo? (спит где? под столом) → Dativ, м. род (der Tisch) → dem." },
+    { text: "Ich esse ___ Fleisch, weil ich Vegetarier bin.", options: ["kein", "nicht", "keine"], correctIdx: 0, hint: "Отрицание существительного ср. рода без артикля (das Fleisch) → kein." },
+    { text: "Er kommt heute ___ zur Party, weil er lernen muss.", options: ["nicht", "kein", "keine"], correctIdx: 0, hint: "Отрицание глагола (kommt) → строго nicht." }
+  );
+})();
+(function() {
+  const t = window.TRAPS_DATA.find(x => x.id === "trap_conj");
+  if (!t) return;
+  t.tasks.push(
+    { text: "___ wir letztes Jahr in München waren, besuchten wir das Deutsche Museum.", options: ["Als", "Wenn", "Wann"], correctIdx: 0, hint: "Однократная поездка в прошлом («Когда мы в прошлом году были...») → Als." },
+    { text: "___ du Zeit hast, komm bitte heute Nachmittag zu mir!", options: ["Wenn", "Als", "Wann"], correctIdx: 0, hint: "Условие в настоящем времени («Если у тебя есть время...») → Wenn." },
+    { text: "Weißt du, ___ unsere nächste Deutschstunde stattfindet?", options: ["wann", "wenn", "als"], correctIdx: 0, hint: "Косвенный вопрос о времени («когда состоится урок») → wann." },
+    { text: "Wir bleiben heute zu Hause, ___ das Wetter ist sehr kalt und windig.", options: ["denn", "weil", "obwohl"], correctIdx: 0, hint: "Прямой порядок слов (глагол ist стоит на 2-м месте) → союз denn." },
+    { text: "Sie lernt viele neue Wörter, ___ sie ohne Probleme in Berlin sprechen kann.", options: ["damit", "um", "denn"], correctIdx: 0, hint: "Глагол в личной форме (kann) стоит в конце придаточного цели → союз damit." },
+    { text: "Ich habe gestern ___ Fehler in der Kontrollarbeit gemacht.", options: ["keine", "nicht", "kein"], correctIdx: 0, hint: "Отрицание существительного во мн. числе (die Fehler, Akk.) → keine." },
+    { text: "Mein Bruder kann noch ___ gut Schwimmen, er lernt es erst.", options: ["nicht", "kein", "keine"], correctIdx: 0, hint: "Отрицание наречия/глагола (nicht gut schwimmen) → строго nicht." },
+    { text: "Ich stelle die Vase mit den Blumen auf ___ Tisch.", options: ["den", "dem", "der"], correctIdx: 0, hint: "Вопрос Wohin? (ставлю куда? на стол) → Akkusativ, м. род (der Tisch) → den." },
+    { text: "Die Vase mit den Blumen steht schon auf ___ Tisch.", options: ["dem", "den", "das"], correctIdx: 0, hint: "Вопрос Wo? (стоит где? на столе) → Dativ, м. род (der Tisch) → dem." },
+    { text: "Der Lehrer fragt, ___ alle Schüler die Hausaufgabe verstanden haben.", options: ["ob", "dass", "weil"], correctIdx: 0, hint: "Косвенный вопрос без вопросительного слова («поняли ли все ученики») → ob." },
+    { text: "Es ist sehr wichtig, ___ man jeden Tag frisches Obst und Gemüse isst.", options: ["dass", "ob", "wenn"], correctIdx: 0, hint: "Придаточное изъяснительное («важно, что / чтобы...») → dass." },
+    { text: "___ ich ein kleines Kind war, hatte ich Angst vor großen Hunden.", options: ["Als", "Wenn", "Wann"], correctIdx: 0, hint: "Единый период в прошлом («Когда я был маленьким ребёнком») → Als." },
+    { text: "Jedes Mal, ___ ich dieses Lied höre, denke ich an den Sommer.", options: ["wenn", "als", "wann"], correctIdx: 0, hint: "Многократное действие в настоящем («Каждый раз, когда...») → wenn." },
+    { text: "Er trinkt morgens ___ Kaffee, sondern lieber grünen Tee.", options: ["keinen", "nicht", "kein"], correctIdx: 0, hint: "Отрицание существительного м. рода в Akkusativ (der Kaffee → einen → keinen)." },
+    { text: "Dieses Handy ist mir zu teuer, ich kaufe es ___.", options: ["nicht", "kein", "keinen"], correctIdx: 0, hint: "Отрицание глагола с местоимением (kaufe es nicht) → строго nicht." },
+    { text: "Ich habe morgen eine wichtige Prüfung, ___ gehe ich heute früh schlafen.", options: ["deshalb", "weil", "denn"], correctIdx: 0, hint: "Сразу после пропуска стоит глагол (gehe) → наречие-союз deshalb." },
+    { text: "___ es stark regnete, gingen wir im Park spazieren.", options: ["Obwohl", "Deshalb", "Denn"], correctIdx: 0, hint: "Значение уступки («Хотя шёл сильный дождь...») + глагол в конце → Obwohl." },
+    { text: "Er fährt nach Deutschland, ___ seine Sprachkenntnisse zu verbessern.", options: ["um", "damit", "für"], correctIdx: 0, hint: "Инфинитивный оборот с zu (zu verbessern) → конструкция um ... zu." },
+    { text: "Ich lege mein Heft in ___ Schultasche.", options: ["die", "der", "den"], correctIdx: 0, hint: "Вопрос Wohin? (кладу куда? в портфель) → Akkusativ, ж. род (die Schultasche) → die." },
+    { text: "Mein Heft liegt schon in ___ Schultasche.", options: ["der", "die", "dem"], correctIdx: 0, hint: "Вопрос Wo? (лежит где? в портфеле) → Dativ, ж. род (die Schultasche) → der." }
+  );
+})();
