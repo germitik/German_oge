@@ -395,3 +395,200 @@ window.ARTICLES_DATA.push(
     }
   }
 );
+window.READING_DATA.push(
+  {
+    title: "Текст 13: Das Deutsche Museum in München (ФИПИ №13–19)",
+    text: "Das Deutsche Museum in München ist eines der größten und ältesten naturwissenschaftlich-technischen Museen der Welt. Es wurde im Jahr 1903 von dem Ingenieur Oskar von Miller gegründet. Auf einer Ausstellungsfläche von über fünfzigtausend Quadratmetern können Besucher rund achtundzwanzigtausend Objekte aus fünfzig Bereichen der Wissenschaft und Technik sehen – von historischen Segelschiffen und den ersten Flugzeugen bis hin zu modernen Robotern und Raumfahrtkapseln. Das Besondere an diesem Museum ist, dass man viele Experimente selbst ausprobieren darf: Man kann Knöpfe drücken, Hebel bewegen und physikalische Gesetze live erleben. Besonders bei Schulklassen und Familien mit Kindern ist das Museum deshalb extrem beliebt.",
+    statements: [
+      { text: "Das Deutsche Museum in München beschäftigt sich vor allem mit Kunst und Malerei.", answer: 2, explain: "В тексте: naturwissenschaftlich-technischen Museen (музей естественных наук и техники)." },
+      { text: "Oskar von Miller gründete das Museum am Anfang des 20. Jahrhunderts.", answer: 1, explain: "В тексте: wurde im Jahr 1903 ... gegründet." },
+      { text: "In der Ausstellung gibt es unter anderem Technik aus der Raumfahrt.", answer: 1, explain: "В тексте: bis hin zu modernen Robotern und Raumfahrtkapseln." },
+      { text: "Die Besucher dürfen die Ausstellungsstücke nur anschauen, aber nicht anfassen.", answer: 2, explain: "В тексте: man viele Experimente selbst ausprobieren darf: Man kann Knöpfe drücken..." },
+      { text: "Der Eintritt in das Museum ist an Sonntagen für alle Touristen frei.", answer: 3, explain: "В тексте ничего не сказано о бесплатном входе по воскресеньям." },
+      { text: "Das Museum zieht viele Schüler und Familien an.", answer: 1, explain: "В тексте: Besonders bei Schulklassen und Familien mit Kindern ist das Museum deshalb extrem beliebt." },
+      { text: "Im Museum werden weniger als zehntausend Objekte gezeigt.", answer: 2, explain: "В тексте: rund achtundzwanzigtausend Objekte (около 28 тысяч объектов)." }
+    ]
+  },
+  {
+    title: "Текст 14: Schuluniform – Pro und Contra (ФИПИ №13–19)",
+    text: "In vielen Ländern tragen Schüler jeden Tag eine einheitliche Schuluniform, während in Deutschland fast alle Jugendlichen in normaler Alltagskleidung zum Unterricht kommen. Über dieses Thema wird an deutschen Schulen oft diskutiert. Befürworter einer Schuluniform sagen, dass sie soziale Unterschiede zwischen armen und reichen Familien unsichtbar macht. Außerdem müssen Schüler morgens nicht lange überlegen, was sie anziehen sollen, und es gibt weniger Streit über teure Markenkleidung. Gegner meinen jedoch, dass Kleidung ein wichtiger Ausdruck der eigenen Persönlichkeit ist und junge Menschen selbst entscheiden sollten, was ihnen gefällt. Zudem ist eine gute Schuluniform oft ziemlich teuer und muss regelmäßig neu gekauft werden, wenn die Kinder wachsen.",
+    statements: [
+      { text: "An den meisten deutschen Schulen müssen Jugendliche eine Uniform tragen.", answer: 2, explain: "В тексте: in Deutschland fast alle Jugendlichen in normaler Alltagskleidung zum Unterricht kommen." },
+      { text: "Eine Schuluniform hilft dabei, finanzielle Unterschiede zwischen Schülern zu verbergen.", answer: 1, explain: "В тексте: soziale Unterschiede zwischen armen und reichen Familien unsichtbar macht." },
+      { text: "Mit einer Uniform sparen Jugendliche morgens Zeit bei der Kleiderwahl.", answer: 1, explain: "В тексте: müssen Schüler morgens nicht lange überlegen, was sie anziehen sollen." },
+      { text: "Alle Eltern in Deutschland wünschen sich die sofortige Einführung der Schuluniform.", answer: 2, explain: "В тексте: Über dieses Thema wird ... oft diskutiert (есть как сторонники, так и противники)." },
+      { text: "Kritiker finden, dass Jugendliche ihren eigenen Stil durch Kleidung zeigen sollten.", answer: 1, explain: "В тексте: Kleidung ein wichtiger Ausdruck der eigenen Persönlichkeit ist." },
+      { text: "In deutschen Privatschulen wird die Schuluniform kostenlos ausgegeben.", answer: 3, explain: "В тексте нет информации о бесплатной выдаче формы в частных школах." },
+      { text: "Die Anschaffung einer Schuluniform kann für Familien mit hohen Kosten verbunden sein.", answer: 1, explain: "В тексте: ist eine gute Schuluniform oft ziemlich teuer." }
+    ]
+  },
+  {
+    title: "Текст 15: Haustiere in der Großstadt (ФИПИ №13–19)",
+    text: "In deutschen Großstädten leben heute Millionen Haustiere – am beliebtesten sind Katzen, gefolgt von Hunden, Vögeln und kleinen Nagetieren wie Hamstern oder Meerschweinchen. Für viele Menschen in der Stadt ist ein Tier ein treuer Freund, der gegen Einsamkeit hilft und für gute Laune sorgt. Allerdings bringt ein Haustier in einer Stadtwohnung auch große Verantwortung mit sich. Während Katzen gut in der Wohnung bleiben können, brauchen Hunde jeden Tag mehrere lange Spaziergänge bei jedem Wetter. Deshalb gibt es in vielen Städten inzwischen spezielle Hundeparks, in denen die Tiere frei laufen dürfen. Bevor man sich ein Tier anschafft, sollte man außerdem prüfen, ob der Vermieter der Wohnung damit einverstanden ist.",
+    statements: [
+      { text: "Hunde sind in deutschen Städten noch beliebter als Katzen.", answer: 2, explain: "В тексте: am beliebtesten sind Katzen, gefolgt von Hunden." },
+      { text: "Haustiere helfen vielen Stadtbewohnern, sich weniger allein zu fühlen.", answer: 1, explain: "В тексте: ein treuer Freund, der gegen Einsamkeit hilft." },
+      { text: "Katzen müssen dreimal täglich im Park spazieren geführt werden.", answer: 2, explain: "В тексте: Während Katzen gut in der Wohnung bleiben können, brauchen Hunde jeden Tag mehrere lange Spaziergänge." },
+      { text: "In einigen Städten gibt es besondere Plätze, wo Hunde ohne Leine rennen können.", answer: 1, explain: "В тексте: spezielle Hundeparks, in denen die Tiere frei laufen dürfen." },
+      { text: "Die Tierarztkosten in Großstädten sind doppelt so hoch wie auf dem Land.", answer: 3, explain: "В тексте ничего не говорится о ценах у ветеринаров." },
+      { text: "Manchmal braucht man für ein Haustier die Erlaubnis des Wohnungsbesitzers.", answer: 1, explain: "В тексте: sollte man außerdem prüfen, ob der Vermieter der Wohnung damit einverstanden ist." },
+      { text: "Die Haltung eines Tieres in der Stadt erfordert viel Zeit und Pflichtbewusstsein.", answer: 1, explain: "В тексте: bringt ein Haustier in einer Stadtwohnung auch große Verantwortung mit sich." }
+    ]
+  },
+  {
+    title: "Текст 16: Ferienjobs für Jugendliche (ФИПИ №13–19)",
+    text: "Viele Schüler in Deutschland nutzen die langen Sommerferien, um eigenes Geld zu verdienen. Ab dem Alter von fünfzehn Jahren dürfen Jugendliche in den Ferien bis zu vier Wochen pro Jahr arbeiten, sofern die Arbeit nicht gefährlich oder körperlich zu schwer ist. Typische Ferienjobs sind das Austragen von Zeitungen, die Arbeit als Kellner im Eiscafé, das Helfen im Supermarkt oder Nachhilfe für jüngere Schüler. Durch einen Ferienjob können sich Jugendliche nicht nur eigene Wünsche wie ein neues Smartphone oder eine Reise erfüllen, sondern lernen auch, wie man mit Geld umgeht. Außerdem sammeln sie erste praktische Erfahrungen in der Arbeitswelt, was später bei der Berufswahl sehr hilfreich ist.",
+    statements: [
+      { text: "In Deutschland dürfen Jugendliche schon mit zwölf Jahren in Fabriken arbeiten.", answer: 2, explain: "В тексте: Ab dem Alter von fünfzehn Jahren ... sofern die Arbeit nicht gefährlich oder körperlich zu schwer ist." },
+      { text: "Ein Ferienjob darf für Schüler maximal vier Wochen im Jahr dauern.", answer: 1, explain: "В тексте: bis zu vier Wochen pro Jahr arbeiten." },
+      { text: "Manche Jugendliche verdienen Geld, indem sie jüngeren Kindern beim Lernen helfen.", answer: 1, explain: "В тексте: Nachhilfe für jüngere Schüler (репетиторство для младших школьников)." },
+      { text: "Das verdiente Geld müssen deutsche Schüler komplett an ihre Eltern abgeben.", answer: 2, explain: "В тексте: können sich Jugendliche ... eigene Wünsche ... erfüllen." },
+      { text: "Für die Arbeit im Eiscafé bekommen Schüler mindestens zwanzig Euro pro Stunde.", answer: 3, explain: "В тексте не указан размер почасовой оплаты." },
+      { text: "Durch Ferienarbeit lernen Teenager den verantwortungsvollen Umgang mit Finanzen.", answer: 1, explain: "В тексте: lernen auch, wie man mit Geld umgeht." },
+      { text: "Erste Arbeitserfahrungen helfen Jugendlichen bei der späteren Berufsorientierung.", answer: 1, explain: "В тексте: was später bei der Berufswahl sehr hilfreich ist." }
+    ]
+  }
+);
+window.READING_DATA.push(
+  {
+    title: "Текст 17: Die Erfindung des Buchdrucks (ФИПИ №13–19)",
+    text: "Bis zur Mitte des 15. Jahrhunderts mussten alle Bücher mühsam mit der Hand abgeschrieben werden. Das dauerte oft viele Monate oder sogar Jahre, weshalb Bücher extrem teuer waren und nur reiche Menschen oder Klöster sie besitzen konnten. Um das Jahr 1450 erfand der Deutsche Johannes Gutenberg in Mainz den modernen Buchdruck mit beweglichen Metallbuchstaben. Mithilfe seiner Druckerpresse konnte man plötzlich Hunderte Seiten an einem einzigen Tag drucken. Diese Erfindung veränderte die ganze Welt: Bücher wurden viel billiger, Wissen verbreitete sich schnell in ganz Europa und immer mehr Menschen lernten lesen und schreiben. In Mainz gibt es heute ein berühmtes Gutenberg-Museum, in dem man eine originale Gutenberg-Bibel bewundern kann.",
+    statements: [
+      { text: "Vor Gutenbergs Erfindung wurden Bücher einzeln von Hand kopiert.", answer: 1, explain: "В тексте: mussten alle Bücher mühsam mit der Hand abgeschrieben werden." },
+      { text: "Im Mittelalter konnte sich jede normale Familie viele Bücher leisten.", answer: 2, explain: "В тексте: Bücher extrem teuer waren und nur reiche Menschen oder Klöster sie besitzen konnten." },
+      { text: "Johannes Gutenberg lebte und arbeitete in der Stadt Mainz.", answer: 1, explain: "В тексте: erfand der Deutsche Johannes Gutenberg in Mainz..." },
+      { text: "Durch den Buchdruck sanken die Preise für Bücher deutlich.", answer: 1, explain: "В тексте: Bücher wurden viel billiger." },
+      { text: "Gutenberg erfand auch das moderne Papier aus Holz.", answer: 3, explain: "В тексте ничего не сказано об изобретении бумаги." },
+      { text: "Dank gedruckter Bücher konnten mehr Menschen lesen lernen.", answer: 1, explain: "В тексте: immer mehr Menschen lernten lesen und schreiben." },
+      { text: "Im Gutenberg-Museum in Mainz sind keine echten alten Bibeln mehr erhalten.", answer: 2, explain: "В тексте: in dem man eine originale Gutenberg-Bibel bewundern kann." }
+    ]
+  },
+  {
+    title: "Текст 18: Mülltrennung in Deutschland (ФИПИ №13–19)",
+    text: "Deutschland gilt weltweit als Vorreiter beim Recycling und der Mülltrennung. Fast vor jedem Wohnhaus stehen mehrere Mülltonnen in verschiedenen Farben, damit der Abfall richtig sortiert werden kann. In die blaue Tonne gehören Papier und Karton, wie alte Zeitungen oder Verpackungen. In die gelbe Tonne oder den gelben Sack kommen Verpackungen aus Plastik und Metall, zum Beispiel Joghurtbecher und Konservendosen. Biomüll wie Obstschalen oder Kaffeesatz wird in der braunen Tonne gesammelt und später zu Kompost verarbeitet. Glasflaschen hingegen wirft man nach Farben sortiert – Weiß, Grün und Braun – in spezielle Glascontainer auf der Straße. Durch dieses System werden wertvolle Rohstoffe gespart und die Natur wird geschützt.",
+    statements: [
+      { text: "In Deutschland wird der gesamte Hausmüll in einer einzigen Tonne gesammelt.", answer: 2, explain: "В тексте: stehen mehrere Mülltonnen in verschiedenen Farben, damit der Abfall richtig sortiert werden kann." },
+      { text: "Alte Zeitungen und Kartons wirft man in die blaue Mülltonne.", answer: 1, explain: "В тексте: In die blaue Tonne gehören Papier und Karton, wie alte Zeitungen..." },
+      { text: "Plastikverpackungen gehören in den Biomüll.", answer: 2, explain: "В тексте: In die gelbe Tonne ... kommen Verpackungen aus Plastik und Metall." },
+      { text: "Aus organischen Abfällen in der braunen Tonne entsteht Kompost.", answer: 1, explain: "В тексте: Biomüll ... wird in der braunen Tonne gesammelt und später zu Kompost verarbeitet." },
+      { text: "Für Glasflaschen gibt es auf den Straßen besondere Container.", answer: 1, explain: "В тексте: wirft man nach Farben sortiert ... in spezielle Glascontainer auf der Straße." },
+      { text: "Wer seinen Müll nicht trennt, muss in Deutschland sofort tausend Euro Strafe zahlen.", answer: 3, explain: "В тексте не упоминаются конкретные суммы штрафов." },
+      { text: "Mülltrennung hilft dabei, natürliche Ressourcen zu schonen.", answer: 1, explain: "В тексте: Durch dieses System werden wertvolle Rohstoffe gespart und die Natur wird geschützt." }
+    ]
+  },
+  {
+    title: "Текст 19: Radfahren als Alltagstransport (ФИПИ №13–19)",
+    text: "Für viele Deutsche ist das Fahrrad nicht nur ein Sportgerät für das Wochenende, sondern das wichtigste Verkehrsmittel im Alltag. Besonders in flachen Universitätsstädten wie Münster, Freiburg oder Oldenburg fahren Schüler, Studenten und Berufstätige bei fast jedem Wetter mit dem Rad zur Schule oder ins Büro. Um das Radfahren sicherer zu machen, bauen viele Städte breite Fahrradwege, eigene Fahrradampeln und große Parkhäuser für Räder direkt am Bahnhof. Wer kein eigenes Fahrrad besitzt, kann sich in fast jeder Großstadt per Smartphone-App für wenig Geld ein Leihrad mieten. Radfahren hält fit, spart Benzinkosten und sorgt für weniger Lärm und Abgase in den Innenstädten.",
+    statements: [
+      { text: "In Deutschland nutzen viele Menschen das Fahrrad nur im Urlaub.", answer: 2, explain: "В тексте: nicht nur ein Sportgerät für das Wochenende, sondern das wichtigste Verkehrsmittel im Alltag." },
+      { text: "In Städten wie Münster ist das Fahrrad besonders populär.", answer: 1, explain: "В тексте: Besonders in flachen Universitätsstädten wie Münster..." },
+      { text: "An manchen Bahnhöfen gibt es spezielle Parkmöglichkeiten für Fahrräder.", answer: 1, explain: "В тексте: große Parkhäuser für Räder direkt am Bahnhof." },
+      { text: "Touristen können in deutschen Städten keine Fahrräder ausleihen.", answer: 2, explain: "В тексте: kann sich in fast jeder Großstadt per Smartphone-App ... ein Leihrad mieten." },
+      { text: "Für das Radfahren in der Stadt braucht man in Deutschland einen speziellen Führerschein.", answer: 3, explain: "В тексте ничего не говорится о водительских правах для велосипедистов." },
+      { text: "Regelmäßiges Radfahren ist gut für die Gesundheit und den Geldbeutel.", answer: 1, explain: "В тексте: Radfahren hält fit, spart Benzinkosten." },
+      { text: "Durch mehr Radfahrer wird die Luft in den Städten sauberer.", answer: 1, explain: "В тексте: sorgt für weniger Lärm und Abgase in den Innenstädten." }
+    ]
+  },
+  {
+    title: "Текст 20: Freizeitparks in Deutschland (ФИПИ №13–19)",
+    text: "Freizeitparks gehören zu den beliebtesten Ausflugszielen für Familien und Jugendliche in Deutschland. Der größte und bekannteste Park ist der Europa-Park in Rust im Südwesten Deutschlands. Dort gibt es verschiedene Themenbereiche, die wie europäische Länder gestaltet sind – zum Beispiel Italien, Frankreich, Griechenland oder Skandinavien. Besucher können dort nicht nur auf schnellen Achterbahnen fahren, sondern auch bunte Shows, Konzerte und Paraden erleben. Besonders in den Sommerferien und an Wochenenden kommen Zehntausende Gäste aus dem In- und Ausland in den Park. Um lange Warteschlangen an den Kassen zu vermeiden, empfehlen Experten, die Eintrittskarten schon vorher online zu kaufen.",
+    statements: [
+      { text: "Der Europa-Park liegt im Norden Deutschlands an der Ostsee.", answer: 2, explain: "В тексте: im Südwesten Deutschlands." },
+      { text: "Im Europa-Park sind einzelne Bereiche verschiedenen Ländern gewidmet.", answer: 1, explain: "В тексте: verschiedene Themenbereiche, die wie europäische Länder gestaltet sind." },
+      { text: "Neben Fahrgeschäften bietet der Park auch Theater- und Musikprogramme an.", answer: 1, explain: "В тексте: sondern auch bunte Shows, Konzerte und Paraden erleben." },
+      { text: "Der Park wird nur von deutschen Touristen besucht.", answer: 2, explain: "В тексте: Gäste aus dem In- und Ausland." },
+      { text: "Im Winter bleibt der Europa-Park komplett geschlossen.", answer: 3, explain: "В тексте не сказано, закрыт ли парк зимой." },
+      { text: "Am Wochenende gibt es im Park meistens besonders viele Besucher.", answer: 1, explain: "В тексте: Besonders in den Sommerferien und an Wochenenden kommen Zehntausende Gäste." },
+      { text: "Online-Tickets helfen dabei, an der Kasse Zeit zu sparen.", answer: 1, explain: "В тексте: Um lange Warteschlangen an den Kassen zu vermeiden ... online zu kaufen." }
+    ]
+  }
+);
+window.ARTICLES_DATA.push(
+  {
+    title: "10. Der Rhein – Deutschlands berühmtester Fluss (Река Рейн)",
+    level: "A2 / ОГЭ",
+    text: "Der Rhein ist über 1.200 Kilometer lang und einer der wichtigsten Flüsse Europas. Er beginnt in den Schweizer Alpen, fließt durch Deutschland und mündet in den Niederlanden in die Nordsee. Besonders malerisch ist das Mittelrheintal zwischen den Städten Bingen und Koblenz. Dort stehen auf den grünen Hügeln über vierzig alte Burgen und Schlösser, und an den Hängen wächst berühmter Wein. Eine Schifffahrt auf dem Rhein ist bei Touristen aus der ganzen Welt sehr beliebt. Außerdem gibt es dort den berühmten Loreley-Felsen, über den es viele alte Sagen und Lieder gibt.",
+    vocab: {
+      "flüsse": "реки",
+      "mündet": "впадает",
+      "malerisch": "живописный",
+      "hügeln": "холмах",
+      "burgen": "крепости, замки",
+      "schifffahrt": "прогулка на теплоходе",
+      "felsen": "скала",
+      "sagen": "легенды, сказания"
+    }
+  },
+  {
+    title: "11. Das duale Ausbildungssystem in Deutschland (Дуальное образование)",
+    level: "A2 / ОГЭ",
+    text: "Nach der Schule gehen nicht alle deutschen Jugendlichen an die Universität. Viele entscheiden sich für eine sogenannte duale Ausbildung. Das bedeutet, dass man einen Beruf gleichzeitig an zwei Orten lernt: Drei oder vier Tage pro Woche arbeitet man direkt in einem Betrieb, zum Beispiel in einer Autowerkstatt, einer Bank oder einem Hotel. An ein bis zwei Tagen besucht man die Berufsschule und lernt dort die Theorie. Das Beste daran ist, dass die Auszubildenden schon während der Lehrzeit jedes Monat ein eigenes Gehalt bekommen und nach zwei bis drei Jahren sehr gute Chancen auf einen festen Arbeitsplatz haben.",
+    vocab: {
+      "entscheiden": "решаются, выбирают",
+      "gleichzeitig": "одновременно",
+      "betrieb": "предприятие, фирма",
+      "berufsschule": "профессиональное училище",
+      "auszubildenden": "ученики (на производстве)",
+      "gehalt": "зарплата",
+      "fester": "постоянный"
+    }
+  },
+  {
+    title: "12. Weihnachten und der Adventskalender (Рождество в Германии)",
+    level: "A2 / ОГЭ",
+    text: "Weihnachten ist das wichtigste Familienfest in Deutschland und wird am 25. und 26. Dezember gefeiert. Schon vier Wochen vorher beginnt die Adventszeit. Fast jedes Kind bekommt am 1. Dezember einen Adventskalender mit vierundzwanzig kleinen Türchen. Jeden Morgen darf man ein Türchen öffnen und findet dahinter ein Stück Schokolade oder ein kleines Geschenk. Auf den Marktplätzen vieler Städte öffnen im Dezember die traditionellen Weihnachtsmärkte. Dort duftet es nach gebrannten Mandeln, Zimt und Lebkuchen, und die Menschen kaufen Geschenke für ihre Familie.",
+    vocab: {
+      "gefeiert": "празднуется",
+      "türchen": "дверцы, окошки",
+      "dahinter": "за ним",
+      "marktplätzen": "рыночных площадях",
+      "duftet": "пахнет, благоухает",
+      "mandeln": "миндаль",
+      "zimt": "корица",
+      "lebkuchen": "пряники"
+    }
+  },
+  {
+    title: "13. Der Schwarzwald – Natur und Tradition (Чёрный лес — Шварцвальд)",
+    level: "A2 / ОГЭ",
+    text: "Im Südwesten Deutschlands liegt der Schwarzwald, ein großes Mittelgebirge mit dichten, dunklen Tannenwäldern, klaren Seen und tiefen Tälern. Die Region ist ein Paradies für Naturliebhaber: Im Sommer kann man hier hunderte Kilometer wandern oder Mountainbike fahren, und im Winter gibt es viele Skigebiete. Weltberühmt ist der Schwarzwald auch für zwei Traditionen: die kunstvollen Kuckucksuhren aus Holz und die leckere Schwarzwälder Kirschtorte mit Sahne und Kirschen. Viele Bauernhöfe bieten dort außerdem Urlaub auf dem Land für Familien an.",
+    vocab: {
+      "mittelgebirge": "среднегорье",
+      "dichten": "густыми",
+      "tannenwäldern": "еловыми лесами",
+      "tälern": "долинами",
+      "kunstvollen": "искусными",
+      "kuckucksuhren": "часы с кукушкой",
+      "sahne": "сливки",
+      "bauernhöfe": "фермерские хозяйства"
+    }
+  },
+  {
+    title: "14. Öffentlicher Nahverkehr in deutschen Städten (Общественный транспорт)",
+    level: "A2 / ОГЭ",
+    text: "In deutschen Großstädten wie Berlin, Hamburg oder München braucht man im Alltag oft kein eigenes Auto, weil der öffentliche Nahverkehr sehr gut organisiert ist. Es gibt U-Bahnen unter der Erde, S-Bahnen für längere Strecken, Straßenbahnen und Busse. Alle Verkehrsmittel fahren nach einem genauen Fahrplan, und mit einem einzigen Ticket kann man bequem umsteigen. Besonders beliebt bei Schülern und Studenten ist das Deutschlandticket, mit dem man für einen festen Monatspreis alle Regionalzüge, Busse und Bahnen im ganzen Land nutzen kann.",
+    vocab: {
+      "nahverkehr": "ближний транспорт",
+      "strecken": "маршруты, расстояния",
+      "straßenbahnen": "трамваи",
+      "fahrplan": "расписание",
+      "umsteigen": "пересаживаться",
+      "monatspreis": "месячная цена",
+      "regionalzüge": "региональные поезда"
+    }
+  },
+  {
+    title: "15. Ehrenamt und Freiwilligendienst (Волонтёрство и добровольцы)",
+    level: "A2 / ОГЭ",
+    text: "Nach dem Schulabschluss machen viele junge Deutsche nicht sofort weiter mit dem Studium, sondern entscheiden sich für ein Freiwilliges Soziales Jahr oder ein Freiwilliges Ökologisches Jahr. Zwölf Monate lang arbeiten sie zum Beispiel in einem Krankenhaus, in einem Kindergarten, in einem Sportverein oder in einem Nationalpark. Dabei lernen sie viele neue Menschen kennen, sammeln praktische Lebenserfahrung und finden heraus, welcher Beruf wirklich zu ihnen passt. Für ihre Arbeit bekommen sie ein monatliches Taschengeld und sind sozial versichert.",
+    vocab: {
+      "schulabschluss": "окончание школы",
+      "freiwilliges": "добровольный",
+      "krankenhaus": "больница",
+      "kindergarten": "детский сад",
+      "lebenserfahrung": "жизненный опыт",
+      "taschengeld": "карманные деньги",
+      "versichert": "застрахованы"
+    }
+  }
+);
