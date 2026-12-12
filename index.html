@@ -227,6 +227,7 @@
     <button class="tab-btn" onclick="switchTab('lexicon', this)">Лексика</button>
     <button class="tab-btn" onclick="switchTab('rules', this)">Правила</button>
     <button class="tab-btn" onclick="switchTab('progress', this)">Прогресс</button>
+    <button class="tab-btn" onclick="switchTab('speaking', this)">Устно</button>
   </div>
 
   <div id="tab-trainer" class="section active">
@@ -319,7 +320,7 @@
     <div id="progress-topics-list"></div>
   </div>
 </div>
-
+<div id="tab-speaking" class="section"></div>
 <div class="modal" id="work-modal">
   <div class="modal-box">
     <div class="modal-top">
@@ -339,6 +340,7 @@
 <script src="words.js"></script>
 <script src="extra_all.js"></script>
 <script src="extra_media.js"></script>
+<script src="speaking.js"></script>
 <script>
 function esc(str) {
   return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
