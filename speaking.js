@@ -247,3 +247,59 @@ document.addEventListener("DOMContentLoaded", render);
 render();
 }
 })();
+window.SPEAKING_TASK1_DATA.push(
+  {
+    title: "Вариант 1: Die Erfindung des Buchdrucks (Книгопечатание)",
+    text: "Bis zum 15. Jahrhundert mussten alle Bücher mühsam mit der Hand abgeschrieben werden. Deshalb waren Bücher sehr teuer und nur wenige Menschen konnten lesen. Im Jahr 1450 erfand Johannes Gutenberg in Mainz den modernen Buchdruck mit beweglichen Metallbuchstaben. Mithilfe seiner Druckerpresse konnte man plötzlich viele Seiten an einem Tag drucken. Diese Erfindung veränderte die ganze Welt und machte Wissen für alle zugänglich.",
+    tips: "15. Jahrhundert → fünfzehnten Jahrhundert; 1450 → vierzehnhundertfünfzig; zugänglich [цу-гэнг-лих] — доступный."
+  },
+  {
+    title: "Вариант 2: Das Fahrrad als Alltagstransport (Велосипед)",
+    text: "In vielen deutschen Städten ist das Fahrrad das beliebteste Verkehrsmittel für den Alltag. Besonders Schüler und Studenten fahren bei jedem Wetter mit dem Rad zur Schule oder zur Universität. In Städten wie Münster gibt es breite Fahrradwege und spezielle Ampeln für Radfahrer. Radfahren ist nicht nur gesund und billig, sondern schützt auch die Umwelt, weil es keine Abgase produziert.",
+    tips: "Verkehrsmittel [фер-кэрс-мит-тэль] — транспортное средство; Umwelt [ум-вельт] — окружающая среда; Abgase — выхлопные газы."
+  },
+  {
+    title: "Вариант 3: Warum ist Schlaf so wichtig? (Польза сна)",
+    text: "Viele Jugendliche gehen abends spät ins Bett, weil sie lange am Smartphone sitzen. Morgens sind sie dann müde und können sich im Unterricht kaum konzentrieren. Wissenschaftler sagen, dass Schüler zwischen vierzehn und siebzehn Jahren mindestens acht bis neun Stunden Schlaf brauchen. Während wir schlafen, erholt sich unser Körper und das Gehirn speichert neue Informationen im Gedächtnis.",
+    tips: "Wissenschaftler [ви-сэн-шафт-лер] — учёные; Gehirn — мозг; Gedächtnis [ге-дэхт-нис] — память."
+  },
+  {
+    title: "Вариант 4: Der Berliner Zoo (Берлинский зоопарк)",
+    text: "Der Zoologische Garten Berlin wurde im Jahr 1844 eröffnet und ist der älteste Zoo Deutschlands. Er liegt mitten im Zentrum der Hauptstadt direkt neben dem großen Park Tiergarten. Heute leben dort rund zwanzigtausend Tiere aus fast eintausendzweihundert verschiedenen Arten. Besonders berühmt sind die Großen Pandas, die jedes Jahr Millionen Besucher aus vielen Ländern anziehen.",
+    tips: "1844 → achtzehnhundertvierundvierzig; 20 000 → zwanzigtausend; 1200 → eintausendzweihundert."
+  },
+  {
+    title: "Вариант 5: Mülltrennung und Umweltschutz (Сортировка мусора)",
+    text: "Deutschland ist weltweit bekannt für sein strenges System der Mülltrennung. Vor fast jedem Wohnhaus stehen bunte Mülltonnen für verschiedene Abfälle. Papier und Karton kommen in die blaue Tonne, während Verpackungen aus Plastik und Metall in die gelbe Tonne gehören. Biomüll wird in der braunen Tonne gesammelt und zu Kompost verarbeitet. So werden wertvolle Rohstoffe gespart.",
+    tips: "Mülltrennung — сортировка мусора; Verpackungen [фер-пак-унг-эн] — упаковки; Rohstoffe — сырьё."
+  },
+  {
+    title: "Вариант 6: Die Zugspitze – Deutschlands höchster Berg (Цугшпитце)",
+    text: "Im Süden Deutschlands, an der Grenze zu Österreich, liegen die bayerischen Alpen. Dort befindet sich die Zugspitze, der höchste Berg des Landes. Sie ist genau 2.962 Meter hoch. Vom Gipfel aus hat man bei klarem Wetter einen fantastischen Blick auf über vierhundert Berggipfel. Eine moderne Seilbahn bringt die Touristen in nur zehn Minuten bequem nach oben.",
+    tips: "2.962 → zweitausendneunhundertzweiundsechzig; Österreich [ёс-тер-райх] — Австрия; Seilbahn — канатная дорога."
+  },
+  {
+    title: "Вариант 7: Lesen im digitalen Zeitalter (Чтение в цифровую эпоху)",
+    text: "Heute nutzen immer mehr Menschen elektronische Bücher oder Hörbücher, besonders auf langen Reisen. Ein E-Book-Reader ist sehr leicht und bietet Platz für Tausende Romane. Trotzdem zeigen aktuelle Umfragen, dass viele Jugendliche in Deutschland immer noch gedruckte Bücher bevorzugen. Sie mögen den Geruch von Papier und sammeln ihre Lieblingsbücher gern im eigenen Regal.",
+    tips: "Zeitalter [цайт-аль-тер] — эпоха; bevorzugen [бе-фор-цу-ген] — предпочитать; Geruch — запах."
+  },
+  {
+    title: "Вариант 8: Die Brüder Grimm und ihre Märchen (Братья Гримм)",
+    text: "Fast jedes Kind auf der Welt kennt bekannte Märchen wie Rotkäppchen, Aschenputtel oder Hänsel und Gretel. Gesammelt und aufgeschrieben haben diese Geschichten die Brüder Jacob und Wilhelm Grimm vor über zweihundert Jahren. Sie reisten durch ganz Deutschland und hörten genau zu, wenn ältere Menschen alte Volksmärchen erzählten. Außerdem arbeiteten sie am größten deutschen Wörterbuch.",
+    tips: "Rotkäppchen [рот-кэп-хен] — Красная Шапочка; Aschenputtel — Золушка; Wörterbuch — словарь."
+  },
+  {
+    title: "Вариант 9: Fußball als Volkssport (Футбол в Германии)",
+    text: "Fußball ist ohne Zweifel die beliebteste Sportart in Deutschland. Millionen Menschen spielen selbst in einem Sportverein oder schauen am Wochenende die Spiele der Bundesliga im Stadion und im Fernsehen. Die deutsche Nationalmannschaft gehört zu den erfolgreichsten Teams der Welt und hat schon viermal die Weltmeisterschaft gewonnen. Für viele Fans ist der Stadionbesuch ein echtes Erlebnis.",
+    tips: "Zweifel [цвай-фель] — сомнение; Nationalmannschaft — национальная сборная; Weltmeisterschaft — чемпионат мира."
+  },
+  {
+    title: "Вариант 10: Ferienjobs für Jugendliche (Подработка на каникулах)",
+    text: "Viele Schüler in Deutschland nutzen die langen Sommerferien, um eigenes Geld zu verdienen. Ab dem Alter von fünfzehn Jahren dürfen Jugendliche bis zu vier Wochen pro Jahr arbeiten. Beliebte Ferienjobs sind das Austragen von Zeitungen, die Arbeit im Eiscafé oder Nachhilfe für jüngere Schüler. Dabei sammeln junge Menschen erste praktische Erfahrungen für ihren späteren Beruf.",
+    tips: "fünfzehn [фюнф-цэн] — пятнадцать; Nachhilfe — репетиторство; Erfahrungen — опыт."
+  }
+);
+
+if (typeof window.renderSpeakingTab === "function") {
+  window.renderSpeakingTab();
+}
